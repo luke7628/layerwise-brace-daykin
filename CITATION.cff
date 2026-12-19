@@ -7,6 +7,8 @@ authors:
   - family-names: Han
     given-names: Sen
     email: sen.han@student.unsw.edu.au
+    orcid: "https://orcid.org/0009-0003-8602-7457"
+license: MIT
 repository-code: "https://github.com/luke7628/layerwise-brace-daykin"
 url: "https://luke7628.github.io/layerwise-brace-daykin/"
 keywords: [intersecting families, Brace-Daykin theorem, biased measure, shifting, cycle lemma]
@@ -16,5 +18,6 @@ preferred-citation:
   authors:
     - family-names: Han
       given-names: Sen
+      orcid: "https://orcid.org/0009-0003-8602-7457"
   year: 2026
   notes: "Manuscript"

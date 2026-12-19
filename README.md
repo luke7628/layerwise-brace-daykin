@@ -1,6 +1,6 @@
 # A sharp layerwise Brace–Daykin theorem for multiply intersecting families
 
-**Sen Han** · sen.han@student.unsw.edu.au
+**Sen Han** · sen.han@student.unsw.edu.au · ORCID [0009-0003-8602-7457](https://orcid.org/0009-0003-8602-7457)
 
 [Project page](https://luke7628.github.io/layerwise-brace-daykin/) · Paper (PDF): *coming soon* · arXiv: *to be added* · Zenodo DOI: *to be added*
 
@@ -133,4 +133,4 @@ The results in `results/` were produced with Python 3.11.9 and networkx 3.6.1. A
 
 ## License
 
-To be added.
+MIT, see [`LICENSE`](LICENSE). The files in `docs/assets/katex/` are [KaTeX](https://katex.org) 0.16.11, used under its own MIT licence ([`docs/assets/katex/LICENSE`](docs/assets/katex/LICENSE)).
