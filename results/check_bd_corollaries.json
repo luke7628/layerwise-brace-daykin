@@ -1,0 +1,143 @@
+{
+ "script": "check_bd_corollaries.py",
+ "checks": {
+  "1_threshold_form": true,
+  "2_EG_switch": true,
+  "3_measure_formula": true,
+  "4_top_layer": {
+   "ok": true,
+   "rows": [
+    {
+     "d": 1,
+     "n": 3,
+     "max": 3,
+     "bound": 3,
+     "sunflower_forced": true
+    },
+    {
+     "d": 1,
+     "n": 4,
+     "max": 3,
+     "bound": 3,
+     "sunflower_forced": true
+    },
+    {
+     "d": 1,
+     "n": 5,
+     "max": 4,
+     "bound": 4,
+     "sunflower_forced": true
+    },
+    {
+     "d": 1,
+     "n": 6,
+     "max": 5,
+     "bound": 5,
+     "sunflower_forced": true
+    },
+    {
+     "d": 1,
+     "n": 7,
+     "max": 6,
+     "bound": 6,
+     "sunflower_forced": true
+    },
+    {
+     "d": 1,
+     "n": 8,
+     "max": 7,
+     "bound": 7,
+     "sunflower_forced": true
+    },
+    {
+     "d": 1,
+     "n": 9,
+     "max": 8,
+     "bound": 8,
+     "sunflower_forced": true
+    },
+    {
+     "d": 2,
+     "n": 4,
+     "max": 4,
+     "bound": 4,
+     "sunflower_forced": true
+    },
+    {
+     "d": 2,
+     "n": 5,
+     "max": 4,
+     "bound": 4,
+     "sunflower_forced": true
+    },
+    {
+     "d": 2,
+     "n": 6,
+     "max": 4,
+     "bound": 4,
+     "sunflower_forced": true
+    },
+    {
+     "d": 2,
+     "n": 7,
+     "max": 5,
+     "bound": 5,
+     "sunflower_forced": true
+    },
+    {
+     "d": 2,
+     "n": 8,
+     "max": 6,
+     "bound": 6,
+     "sunflower_forced": true
+    },
+    {
+     "d": 2,
+     "n": 9,
+     "max": 7,
+     "bound": 7,
+     "sunflower_forced": true
+    },
+    {
+     "d": 3,
+     "n": 5,
+     "max": 5,
+     "bound": 5,
+     "sunflower_forced": true
+    },
+    {
+     "d": 3,
+     "n": 6,
+     "max": 5,
+     "bound": 5,
+     "sunflower_forced": true
+    },
+    {
+     "d": 3,
+     "n": 7,
+     "max": 5,
+     "bound": 5,
+     "sunflower_forced": true
+    },
+    {
+     "d": 3,
+     "n": 8,
+     "max": 5,
+     "bound": 5,
+     "sunflower_forced": true
+    },
+    {
+     "d": 3,
+     "n": 9,
+     "max": 6,
+     "bound": 6,
+     "sunflower_forced": true
+    }
+   ]
+  },
+  "5_uniform_layers_nontrivial_rwise": true,
+  "6_BD_1_skeleton_is_EG_graph": true
+ },
+ "all_ok": true,
+ "script_sha256": "505b8fa2c4694dcb6fe00457e3121513b38c0cefe8f0f7221ba22749b69229c8"
+}

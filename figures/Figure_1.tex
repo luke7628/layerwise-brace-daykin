@@ -1,0 +1,22 @@
+% Figure 1: parameter pairs (s,r) covered by Theorem 1.1(i).
+\documentclass[border=3pt]{standalone}
+\input{_pre}
+\begin{document}
+\begin{tikzpicture}[x=0.6cm,y=0.3cm]
+  \draw[->] (0.3,1.2) -- (10.8,1.2) node[right] {$s$};
+  \draw[->] (0.3,1.2) -- (0.3,17.2) node[above] {$r$};
+  \foreach \s in {1,...,10} \draw (\s,1.2) -- ++(0,-0.3) node[below,font=\scriptsize] {\s};
+  \foreach \r in {2,4,...,16} \draw (0.3,\r) -- ++(-0.15,0) node[left,font=\scriptsize] {\r};
+  \draw[dashed,thick,black!55] (1.47,1.2) -- (10.8,15.2) node[right,font=\scriptsize,black] {$r=\tfrac{3s}{2}-1$};
+  \foreach \s in {1,...,10}{\foreach \r in {2,...,16}{
+    \pgfmathtruncatemacro{\th}{ceil(3*\s/2)-1}
+    \ifnum\r<\th \node[circle,draw=cverm,thick,fill=white,inner sep=1.2pt] at (\s,\r) {};
+    \else \node[circle,fill=cblue,inner sep=1.4pt] at (\s,\r) {}; \fi}}
+  \node[draw,thick,minimum size=7pt,inner sep=0pt] at (2,2) {};
+  \begin{scope}[shift={(12.2,10.5)},font=\footnotesize]
+    \node[circle,fill=cblue,inner sep=1.4pt] at (0,0) {}; \node[right] at (0.3,0) {$r\ge\lceil3s/2\rceil-1$: $\mathcal{BD}_r$ optimal for all $p$};
+    \node[circle,draw=cverm,thick,inner sep=1.2pt] at (0,-2.2) {}; \node[right] at (0.3,-2.2) {otherwise: $\mathcal{BD}_r$ loses as $p\to1$};
+    \node[draw,thick,minimum size=7pt,inner sep=0pt] at (0,-4.4) {}; \node[right] at (0.3,-4.4) {$(r,s)=(2,2)$: maximiser not unique};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

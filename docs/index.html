@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Sharp Layerwise Brace–Daykin Theorem · Sen Han</title>
+<meta name="description" content="The Brace–Daykin family maximises the p-biased measure for every p if and only if n ≤ ⌊(5r+2)/3⌋. Project page, code and figures.">
+<meta name="author" content="Sen Han">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js" onload="renderMath(document.body)"></script>
+<style>
+:root{
+  --ink:#1b1f24; --ink2:#3d4650; --muted:#68717c; --rule:#e2e5e9; --bg:#fff; --panel:#f6f7f9;
+  --blue:#0072B2; --warm:#D55E00; --link:#0b5cad;
+  --serif:"Charter","Bitstream Charter","Sitka Text",Cambria,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.58 var(--serif)}
+a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:0 22px}
+header{padding:46px 0 18px;border-bottom:1px solid var(--rule)}
+.kicker{font:600 12px/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+h1{font-weight:600;font-size:34px;line-height:1.18;letter-spacing:-.01em;margin:12px 0 10px}
+.byline{font:15px/1.5 var(--sans);color:var(--ink2)} .byline b{color:var(--ink);font-weight:600}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+.btn{display:inline-flex;align-items:center;gap:7px;font:500 13.5px/1 var(--sans);padding:8px 12px;border:1px solid #cfd4da;border-radius:7px;color:var(--ink);background:#fff}
+.btn:hover{border-color:var(--ink2);text-decoration:none}
+.btn svg{width:15px;height:15px}
+.btn.soon{color:var(--muted);border-style:dashed;cursor:default}
+.btn.soon:hover{border-color:#cfd4da}
+.btn small{font-size:11px;color:var(--muted);font-weight:400}
+.tldr{margin:22px 0 0;padding:14px 16px;background:var(--panel);border-left:3px solid var(--blue);border-radius:0 6px 6px 0;font-size:17px}
+main section{padding:26px 0 6px;border-bottom:1px solid var(--rule)}
+main section:last-child{border-bottom:0}
+h2{font:600 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+h3{font-size:18px;margin:18px 0 6px;font-weight:600}
+p{margin:0 0 12px}
+.thm{border:1px solid var(--rule);border-radius:9px;padding:16px 18px 6px;background:#fcfcfd}
+.thm .lab{font:600 13px/1 var(--sans);color:var(--blue);letter-spacing:.03em;margin-bottom:8px;display:block}
+.muted{color:var(--muted)}
+.small{font-size:14.5px}
+/* explorer */
+.explorer{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:18px;align-items:start}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font:13px/1.2 var(--sans);color:var(--ink2);margin:0 0 6px}
+.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.chart svg{display:block;width:100%;height:auto;font-family:var(--sans)}
+.panel{border:1px solid var(--rule);border-radius:9px;padding:14px 16px;font:14px/1.5 var(--sans);background:#fff}
+.panel .title{font:600 16px/1.3 var(--sans);margin-bottom:6px}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:13px;padding:4px 9px;border-radius:999px;background:var(--panel);margin-bottom:10px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:4px 0 10px;color:var(--ink2)}
+.kv b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.bars{margin:6px 0 12px}
+.bar{display:grid;grid-template-columns:118px 1fr 44px;align-items:center;gap:8px;margin:5px 0;font-size:13px;color:var(--ink2)}
+.bar .track{height:10px;background:transparent}
+.bar .fill{height:10px;border-radius:0 4px 4px 0}
+.bar .num{text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+.layers{font:12.5px/1.5 var(--mono);color:var(--ink2);background:var(--panel);padding:6px 8px;border-radius:6px;overflow-x:auto;white-space:nowrap}
+.tip{position:fixed;pointer-events:none;background:#1b1f24;color:#fff;font:12.5px/1.35 var(--sans);padding:6px 8px;border-radius:6px;opacity:0;transition:opacity .08s;z-index:10;max-width:260px}
+/* steps */
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+ol.steps li{position:relative;padding:0 0 10px 36px}
+ol.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:2px;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--blue);color:var(--blue);font:600 12.5px/21px var(--sans);text-align:center}
+ol.steps b{font-weight:600}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 8px}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--rule);border-radius:7px;padding:8px}
+figcaption{font:12.5px/1.45 var(--sans);color:var(--muted);margin-top:6px}
+details{margin:8px 0 14px}
+summary{cursor:pointer;font:500 14px/1.4 var(--sans);color:var(--link)}
+/* tables, code */
+table{border-collapse:collapse;width:100%;font:14px/1.45 var(--sans);margin:6px 0 12px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--ink2)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:4px 26px}
+.grid2 div{padding:6px 0;border-top:1px solid var(--rule);font-size:16px}
+.grid2 b{font-weight:600}
+pre{position:relative;margin:6px 0 14px;padding:12px 14px;background:var(--panel);border:1px solid var(--rule);border-radius:7px;font:13px/1.55 var(--mono);overflow-x:auto}
+.copy{position:absolute;top:8px;right:8px;font:500 12px/1 var(--sans);padding:5px 8px;border:1px solid #cfd4da;border-radius:6px;background:#fff;cursor:pointer;color:var(--ink2)}
+footer{border-top:1px solid var(--rule);padding:18px 0 40px;font:13px/1.6 var(--sans);color:var(--muted)}
+@media (max-width:720px){
+  h1{font-size:27px}.explorer,.grid2{grid-template-columns:1fr}.figs{grid-template-columns:1fr}
+  body{font-size:16.5px}
+}
+</style>
+</head>
+<body>
+<div class="tip" id="tip" role="status" aria-live="polite"></div>
+<header>
+<div class="wrap">
+  <div class="kicker">Extremal set theory · Manuscript 2026</div>
+  <h1>A Sharp Layerwise Brace–Daykin Theorem for Multiply Intersecting Families</h1>
+  <div class="byline"><b>Sen Han</b> · <a href="mailto:sen.han@student.unsw.edu.au">sen.han@student.unsw.edu.au</a> · <a href="https://github.com/luke7628">github.com/luke7628</a> · <span class="muted" title="ORCID iD to be added">ORCID: to be added</span><!-- TODO: ORCID iD --></div>
+  <nav class="links" aria-label="Links">
+    <!-- TODO: when the PDF is public, replace this span by <a class="btn" href="../paper/main.pdf"> -->
+    <span class="btn soon" title="The PDF will be posted when the preprint is released"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13"/></svg>Paper PDF <small>coming soon</small></span>
+    <!-- TODO: arXiv link -->
+    <span class="btn soon" title="arXiv identifier to be added"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 3l10 10M13 3L3 13"/></svg>arXiv <small>to be added</small></span>
+    <a class="btn" href="https://github.com/luke7628/layerwise-brace-daykin"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 .2a8 8 0 0 0-2.5 15.6c.4.1.5-.2.5-.4v-1.4c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.5 7.5 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 .2z"/></svg>Code &amp; data</a>
+    <!-- TODO: Zenodo DOI, e.g. https://doi.org/10.5281/zenodo.XXXXXXX -->
+    <span class="btn soon" title="Zenodo DOI to be added"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2" width="12" height="12" rx="2"/><path d="M5 5.5h6L5 10.5h6"/></svg>Zenodo DOI <small>to be added</small></span>
+    <a class="btn" href="#cite"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4h10M3 8h10M3 12h6"/></svg>BibTeX</a>
+  </nav>
+  <p class="tldr"><b>In one line.</b> A single family is optimal for <i>every</i> bias $p$ exactly up to $n=\lfloor(5r+2)/3\rfloor$, and the only obstruction is the Erdős–Gallai switch for complements of size two.</p>
+</div>
+</header>
+
+<main class="wrap">
+<section id="abstract">
+  <h2>Abstract</h2>
+  <p>Let $n=r+s$ with $r\ge2$ and $s\ge1$. A family of subsets of $[n]$ is <i>$r$-wise intersecting</i> if any $r$ members share an element, and <i>non-trivial</i> if no element lies in every member. Fix an $(r+1)$-set $B$. We prove that the Brace–Daykin family $\mathcal{BD}_r=\{F\subseteq[n]:|F\cap B|\ge r\}$ maximises the $p$-biased measure among all such families simultaneously for every $p\in[0,1]$ if and only if $n\le\lfloor(5r+2)/3\rfloor$. In this range $\mathcal{BD}_r$ maximises the size of every layer and hence the probability under every exchangeable distribution. For $r\ge3$ and $0&lt;p&lt;1$ the maximiser is unique. We also characterise equality for non-trivial uniform families and determine the sharp range of the Engbers–Erey bound on independent sets for hypergraphs with a lower bound on their chromatic number.</p>
+</section>
+
+<section id="theorem">
+  <h2>Main theorem</h2>
+  <div class="thm">
+    <span class="lab">THEOREM 1.1</span>
+    <p>Let $r\ge2$, $s\ge1$ and $n=r+s$. If $r\ge\lceil 3s/2\rceil-1$, equivalently $n\le\lfloor(5r+2)/3\rfloor$, then every non-trivial $r$-wise intersecting family $\mathcal F\subseteq 2^{[n]}$ satisfies
+    $$|\mathcal F^{(n-t)}|\;\le\;|\mathcal{BD}_r^{(n-t)}|\;=\;\binom{s-1}{t}+(r+1)\binom{s-1}{t-1}\qquad\text{for every }t,$$
+    and therefore $\mu_p(\mathcal F)\le p^r(r+1-rp)$ for every $p\in[0,1]$. If $r\le\lceil 3s/2\rceil-2$, some non-trivial $r$-wise intersecting family beats $\mathcal{BD}_r$ for all $p$ close to $1$.</p>
+  </div>
+</section>
+
+<section id="explore">
+  <h2>Explore the threshold</h2>
+  <p class="small muted">Hover over or select a pair $(r,s)$. The panel shows the layer that decides the threshold, pairs missed by a member, and the optimal measure.</p>
+  <div class="explorer">
+    <div class="chart">
+      <div class="legend" aria-hidden="true">
+        <span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#0072B2"/></svg>optimal for every <i>p</i></span>
+        <span><svg width="12" height="12"><circle cx="6" cy="6" r="4.2" fill="#fff" stroke="#D55E00" stroke-width="2"/></svg>beaten as <i>p</i>&thinsp;→&thinsp;1</span>
+        <span><svg width="13" height="13"><rect x="1" y="1" width="11" height="11" fill="none" stroke="#1b1f24" stroke-width="1.5"/></svg>second maximiser, (<i>r</i>,<i>s</i>)&thinsp;=&thinsp;(2,2)</span>
+      </div>
+      <svg id="grid" viewBox="0 0 400 392" role="img" aria-label="Grid of parameter pairs (s, r); filled points satisfy r ≥ ⌈3s/2⌉ − 1"></svg>
+    </div>
+    <div class="panel" id="panel" aria-live="polite"></div>
+  </div>
+  <details>
+    <summary>Threshold as a table</summary>
+    <table id="thrtable"><thead><tr><th>$s$</th><th class="n">smallest $r$</th><th class="n">largest $n$ for that $r$</th></tr></thead><tbody></tbody></table>
+  </details>
+</section>
+
+<section id="idea">
+  <h2>How the threshold arises</h2>
+  <ol class="steps">
+    <li><b>From every $p$ to every layer.</b> Writing $x=q/p$, $p^{-n}\mu_p(\mathcal F)=\sum_t f_t x^t$ with $f_t=|\mathcal F^{(n-t)}|$. Near $p=1$ families are compared layer by layer, and the first contested layer is $t=2$.</li>
+    <li><b>Complements and savings.</b> Missed sets form a complex $\mathcal K$. The family is $r$-wise intersecting exactly when no partition of $[n]$ into faces saves more than $d=s-1$ parts.</li>
+    <li><b>The pair layer is Erdős–Gallai.</b> Missed pairs form a graph with matching number at most $d$. The two extremal graphs (Fig. 3) switch at $b=r+1=3(d+1)/2$; this is the threshold.</li>
+    <li><b>Pascal's rule suggests deleting a vertex.</b> The target satisfies $B_t(d)=B_t(d-1)+B_{t-1}(d-1)$, so deletion gives induction on $d$ whenever it lowers the saving.</li>
+    <li><b>Otherwise the complex lives on $2d+1$ points.</b> After shifting, every face of size at least two lies in $[2d+1]$, the vertex set of the Erdős–Gallai clique.</li>
+    <li><b>Residue classes and walks.</b> A face reaching too far up forces the residue classes modulo $\ell$ to be faces and save $d+1$ (Fig. 4). The surviving faces are counted as first-passage walks via the cycle lemma (Fig. 5).</li>
+    <li><b>The pair layer is the bottleneck.</b> A hockey-stick recursion compares Raney numbers with binomial coefficients. Once the count is below the target on pairs, it stays below on every layer.</li>
+  </ol>
+  <div class="figs">
+    <figure><img src="assets/fig3.png" alt="Figure 3: a clique on 2d+1 vertices versus all pairs meeting a d-set"><figcaption><b>Fig. 3.</b> The two Erdős–Gallai extremal graphs ($d=2$, $n=7$).</figcaption></figure>
+    <figure><img src="assets/fig4.png" alt="Figure 4: residue classes modulo 3 in {1,…,8}"><figcaption><b>Fig. 4.</b> The face $\{2,5,8\}$ forces residue classes saving $d+1$.</figcaption></figure>
+    <figure><img src="assets/fig5.png" alt="Figure 5: two first-passage walks"><figcaption><b>Fig. 5.</b> Walks for $A=\{2,5\}$: passes at $m=7$, fails at $m=8$.</figcaption></figure>
+  </div>
+  <details>
+    <summary>Structure of the proof (Fig. 2) and the parameter range (Fig. 1)</summary>
+    <div class="figs" style="grid-template-columns:1fr 1fr">
+      <figure><img src="assets/fig2.png" alt="Figure 2: flow chart of the proof"><figcaption><b>Fig. 2.</b> Proof structure.</figcaption></figure>
+      <figure><img src="assets/fig1.png" alt="Figure 1: parameter range"><figcaption><b>Fig. 1.</b> Parameter range of Theorem 1.1.</figcaption></figure>
+    </div>
+  </details>
+</section>
+
+<section id="consequences">
+  <h2>Consequences</h2>
+  <div class="grid2">
+    <div><b>Uniqueness.</b> For $r\ge3$, equality for some $0&lt;p&lt;1$ forces $\mathcal F=\mathcal{BD}_r$ (up to the choice of $B$); at $(r,s)=(2,2)$ there is a second maximiser.</div>
+    <div><b>Exchangeable laws.</b> $\mathcal{BD}_r$ maximises $\pi(\mathcal F)$ for every permutation-invariant probability $\pi$.</div>
+    <div><b>Uniform families.</b> The maximum non-trivial $r$-wise intersecting $k$-uniform family, with all extremal families, for every feasible $k$.</div>
+    <div><b>Hypergraph colouring.</b> $i_t(H)\le\binom{n-k}{t}+k\binom{n-k}{t-1}$ for $\chi(H)\ge k$ holds for all $t$ iff $n\le\lfloor(5k-3)/3\rfloor$.</div>
+    <div><b>Voting.</b> The exact cost of excluding dummy voters in games with Nakamura number above $r$ and no veto player.</div>
+    <div><b>Quorums.</b> Sharp maximum availability $p^r(r+1-rp)$ for quorum systems in which any $r$ quorums meet.</div>
+  </div>
+</section>
+
+<section id="example">
+  <h2>Worked example at the threshold</h2>
+  <p class="small">Take $d=4$ and the smallest admissible $b=\lceil 3(d+1)/2\rceil=8$. The support bound on $2d+1=9$ points stays below the target on every layer.</p>
+  <table>
+    <thead><tr><th></th><th class="n">$t=2$</th><th class="n">$t=3$</th><th class="n">$t=4$</th><th class="n">$t=5$</th></tr></thead>
+    <tbody>
+      <tr><td>Target $B_t(4)$</td><td class="n">38</td><td class="n">52</td><td class="n">33</td><td class="n">8</td></tr>
+      <tr><td>Bound on $2d+1=9$ points</td><td class="n">36</td><td class="n">50</td><td class="n">29</td><td class="n">6</td></tr>
+      <tr><td>Exact maximum on 9 points</td><td class="n">36</td><td class="n">35</td><td class="n">21</td><td class="n">6</td></tr>
+    </tbody>
+  </table>
+  <p class="small muted">The bound only needs to stay below the target. With $b=7$ the pair target drops to $34&lt;36$, and the theorem fails.</p>
+</section>
+
+<section id="reproduce">
+  <h2>Reproducibility</h2>
+  <p class="small">The proofs do not depend on computation. Four independent exact checkers test the ingredients of the proof. All of them use exact integer arithmetic, and each pass reports <code>all_ok</code>.</p>
+  <table>
+    <thead><tr><th>Script</th><th>What it checks</th><th class="n">Time</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://github.com/luke7628/layerwise-brace-daykin/blob/main/code/verify_bd_proof.py"><code>verify_bd_proof.py</code></a></td><td>Forced packing on 349,416 candidate sets; first passage; the excess bounds through $d=600$; random complexes</td><td class="n">20 s</td></tr>
+      <tr><td><a href="https://github.com/luke7628/layerwise-brace-daykin/blob/main/code/check_bd_corollaries.py"><code>check_bd_corollaries.py</code></a></td><td>Threshold form, Erdős–Gallai switch, $\mu_p$ formula, top layer, uniform layers</td><td class="n">2 s</td></tr>
+      <tr><td><a href="https://github.com/luke7628/layerwise-brace-daykin/blob/main/code/check_bd.py"><code>check_bd.py</code></a></td><td>A second, independent checker: 474,891 candidate sets; formulas through $d=150$</td><td class="n">6 s</td></tr>
+      <tr><td><a href="https://github.com/luke7628/layerwise-brace-daykin/blob/main/code/BD_referee_checks.py"><code>BD_referee_checks.py</code></a></td><td>All 224,559 shifted complexes on 9 points; inverse shifts; voting constructions</td><td class="n">25–35 s</td></tr>
+    </tbody>
+  </table>
+<pre><button class="copy" data-copy="repro">Copy</button><code id="repro">git clone https://github.com/luke7628/layerwise-brace-daykin
+cd layerwise-brace-daykin && python -m pip install -r requirements.txt
+mkdir out
+python code/verify_bd_proof.py out/verify.json 9 600 1
+python code/check_bd_corollaries.py out/corollaries.json
+python code/check_bd.py --enumerate-d 9 --formula-d 150 > out/check_bd.log
+python code/BD_referee_checks.py > out/referee_checks.txt</code></pre>
+  <p class="small muted">Compare <code>out/</code> with <a href="https://github.com/luke7628/layerwise-brace-daykin/tree/main/results"><code>results/</code></a>. The first two scripts refuse to overwrite an existing file. Reference runs used Python 3.11.9 and networkx 3.6.1.</p>
+</section>
+
+<section id="cite">
+  <h2>Cite</h2>
+<pre><button class="copy" data-copy="bib">Copy</button><code id="bib">@misc{Han2026LayerwiseBD,
+  author = {Sen Han},
+  title  = {A sharp layerwise {B}race--{D}aykin theorem for
+            multiply intersecting families},
+  year   = {2026},
+  note   = {Manuscript},
+  url    = {https://github.com/luke7628/layerwise-brace-daykin}
+}</code></pre>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Sen Han · <a href="https://github.com/luke7628/layerwise-brace-daykin">GitHub</a> · Zenodo DOI: <span class="muted">to be added</span> · arXiv: <span class="muted">to be added</span></div>
+</footer>
+
+<script>
+function renderMath(el){ if(window.renderMathInElement) renderMathInElement(el,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false}); }
+const BLUE="#0072B2", WARM="#D55E00", INK="#1b1f24", MUTED="#68717c", RULE="#e2e5e9";
+const S_MAX=12, R_MIN=2, R_MAX=18;
+const thr = s => Math.ceil(3*s/2)-1;
+const covered = (r,s) => r >= thr(s);
+function C(a,b){ if(b<0||b>a) return 0; let x=1; for(let i=1;i<=b;i++) x=x*(a-b+i)/i; return Math.round(x); }
+const NS="http://www.w3.org/2000/svg";
+function el(tag,attrs,parent){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); if(parent) parent.appendChild(e); return e; }
+const tip=document.getElementById('tip');
+function showTip(html,x,y){ tip.innerHTML=html; tip.style.opacity=1; const w=tip.offsetWidth; tip.style.left=Math.min(x+14,innerWidth-w-8)+'px'; tip.style.top=(y+14)+'px'; }
+function hideTip(){ tip.style.opacity=0; }
+
+/* ---- grid ---- */
+const G=document.getElementById('grid'), L=42, T=10, CW=29, RH=20.5;
+const X=s=>L+(s-0.5)*CW, Y=r=>T+(R_MAX-r+0.5)*RH;
+let sel={r:7,s:5};
+function drawGrid(){
+  G.innerHTML='';
+  for(let r=R_MIN;r<=R_MAX;r+=2){ el('line',{x1:L,x2:L+S_MAX*CW,y1:Y(r),y2:Y(r),stroke:RULE,'stroke-width':1},G);
+    const t=el('text',{x:L-8,y:Y(r)+4,'text-anchor':'end','font-size':11,fill:MUTED},G); t.textContent=r; }
+  for(let s=1;s<=S_MAX;s++){ const t=el('text',{x:X(s),y:Y(R_MIN)+24,'text-anchor':'middle','font-size':11,fill:MUTED},G); t.textContent=s; }
+  el('text',{x:L+S_MAX*CW/2,y:Y(R_MIN)+42,'text-anchor':'middle','font-size':12,fill:INK},G).textContent='s  (n = r + s)';
+  const ry=el('text',{x:8,y:T+(R_MAX-R_MIN+1)*RH/2,'text-anchor':'middle','font-size':12.5,'font-style':'italic',fill:INK},G); ry.textContent='r';
+  // threshold line r = 3s/2 - 1
+  const s0=(R_MIN-0.5+1)*2/3, s1=Math.min(S_MAX+0.5,(R_MAX+0.5+1)*2/3);
+  el('line',{x1:X(s0),y1:Y(1.5*s0-1),x2:X(s1),y2:Y(1.5*s1-1),stroke:MUTED,'stroke-width':1.4,'stroke-dasharray':'4 4'},G);
+  for(let s=1;s<=S_MAX;s++) for(let r=R_MIN;r<=R_MAX;r++){
+    const g=el('g',{tabindex:0,role:'button','aria-label':`r ${r}, s ${s}`},G), cx=X(s), cy=Y(r);
+    if(covered(r,s)) el('circle',{cx,cy,r:5.2,fill:BLUE},g);
+    else el('circle',{cx,cy,r:4.3,fill:'#fff',stroke:WARM,'stroke-width':2},g);
+    if(r===2&&s===2) el('rect',{x:cx-8,y:cy-8,width:16,height:16,fill:'none',stroke:INK,'stroke-width':1.4},g);
+    if(r===sel.r&&s===sel.s) el('circle',{cx,cy,r:9,fill:'none',stroke:INK,'stroke-width':1.8},g);
+    el('rect',{x:cx-CW/2,y:cy-RH/2,width:CW,height:RH,fill:'transparent',style:'cursor:pointer'},g);
+    const msg=()=>`<b>r = ${r}, s = ${s}</b> (n = ${r+s})<br>${covered(r,s)?'𝓑𝓓<sub>r</sub> optimal for every p':'beaten as p → 1'}`;
+    g.addEventListener('mousemove',e=>showTip(msg(),e.clientX,e.clientY));
+    g.addEventListener('mouseleave',hideTip);
+    const pick=()=>{sel={r,s};drawGrid();drawPanel();};
+    g.addEventListener('click',pick);
+    g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});
+  }
+}
+
+/* ---- panel ---- */
+const P=document.getElementById('panel');
+function drawPanel(){
+  const {r,s}=sel, n=r+s, d=s-1, b=r+1, ok=covered(r,s), w=Math.min(n,2*d+1);
+  const bdPairs=C(d,2)+b*d, cliquePairs=C(w,2), mx=Math.max(bdPairs,cliquePairs,1);
+  const layers=[]; for(let t=0;t<=d+1;t++) layers.push(C(d,t)+b*C(d,t-1));
+  const unique = !(r===2&&s===2);
+  P.innerHTML=`
+   <div class="title">$r=${r}$, $s=${s}$, $n=${n}$</div>
+   <div class="pill">${ok?`<svg width="10" height="10"><circle cx="5" cy="5" r="4.5" fill="${BLUE}"/></svg>$\\mathcal{BD}_{${r}}$ maximises $\\mu_p$ for every $p$${unique?'':' (not uniquely)'}`
+                       :`<svg width="10" height="10"><circle cx="5" cy="5" r="3.6" fill="#fff" stroke="${WARM}" stroke-width="2"/></svg>a clique family beats $\\mathcal{BD}_{${r}}$ as $p\\to1$`}</div>
+   <div class="kv"><span>threshold</span><b>$r\\ge\\lceil 3s/2\\rceil-1=${thr(s)}$</b><span>$d,\\;b$</span><b>${d}, ${b}</b></div>
+   <div style="font-size:13px;color:${MUTED}">Members of size $n-2$ (missed pairs)</div>
+   <div class="bars">
+     <div class="bar"><span>$\\mathcal{BD}_r$: pairs meeting a ${d}-set</span><div class="track"><div class="fill" style="width:${100*bdPairs/mx}%;background:${BLUE}"></div></div><span class="num">${bdPairs}</span></div>
+     <div class="bar"><span>clique on ${w} points</span><div class="track"><div class="fill" style="width:${100*cliquePairs/mx}%;background:${WARM}"></div></div><span class="num">${cliquePairs}</span></div>
+   </div>
+   ${bdPairs===cliquePairs?`<div style="font-size:12.5px;color:${MUTED};margin:-6px 0 10px">Equal on the pair layer: the tie of Remark 1.6.</div>`:''}
+   <div style="font-size:13px;color:${MUTED};margin-bottom:4px">Layer sizes $|\\mathcal{BD}_r^{(n-t)}|$, $t=0,\\dots,${d+1}$</div>
+   <div class="layers">${layers.join(' · ')}</div>
+   <div style="font-size:13px;color:${MUTED};margin:12px 0 2px">$\\mu_p(\\mathcal{BD}_r)=p^{r}(r+1-rp)$${ok?', the maximum':', not the maximum near $p=1$'}</div>
+   <svg id="mu" viewBox="0 0 320 140" role="img" aria-label="mu_p of BD_r as a function of p"></svg>`;
+  renderMath(P); drawMu(r,ok);
+}
+function drawMu(r,ok){
+  const S=document.getElementById('mu'), l=34,rt=310,t=8,bt=104, px=p=>l+p*(rt-l), py=v=>bt-v*(bt-t);
+  for(const v of [0,0.5,1]){ el('line',{x1:l,x2:rt,y1:py(v),y2:py(v),stroke:RULE},S); el('text',{x:l-6,y:py(v)+4,'text-anchor':'end','font-size':10.5,fill:MUTED},S).textContent=v; }
+  for(const p of [0,0.25,0.5,0.75,1]) el('text',{x:px(p),y:bt+16,'text-anchor':'middle','font-size':10.5,fill:MUTED},S).textContent=p;
+  el('text',{x:(l+rt)/2,y:bt+31,'text-anchor':'middle','font-size':11.5,'font-style':'italic',fill:INK},S).textContent='p';
+  const f=p=>Math.pow(p,r)*(r+1-r*p); let dpath='';
+  for(let i=0;i<=200;i++){ const p=i/200; dpath+=(i?'L':'M')+px(p).toFixed(1)+' '+py(f(p)).toFixed(1); }
+  el('path',{d:dpath,fill:'none',stroke:ok?BLUE:MUTED,'stroke-width':2,'stroke-dasharray':ok?'':'5 4','stroke-linecap':'round'},S);
+  const vline=el('line',{y1:t,y2:bt,stroke:INK,'stroke-width':1,opacity:0},S), dot=el('circle',{r:4,fill:ok?BLUE:MUTED,stroke:'#fff','stroke-width':2,opacity:0},S);
+  const hit=el('rect',{x:l,y:t,width:rt-l,height:bt-t,fill:'transparent'},S);
+  hit.addEventListener('mousemove',e=>{ const bb=S.getBoundingClientRect(), sx=(e.clientX-bb.left)*320/bb.width, p=Math.min(1,Math.max(0,(sx-l)/(rt-l)));
+    vline.setAttribute('x1',px(p)); vline.setAttribute('x2',px(p)); vline.setAttribute('opacity',.35);
+    dot.setAttribute('cx',px(p)); dot.setAttribute('cy',py(f(p))); dot.setAttribute('opacity',1);
+    showTip(`p = ${p.toFixed(3)}<br>μ<sub>p</sub> = ${f(p).toFixed(4)}`,e.clientX,e.clientY); });
+  hit.addEventListener('mouseleave',()=>{vline.setAttribute('opacity',0);dot.setAttribute('opacity',0);hideTip();});
+}
+/* threshold table */
+const tb=document.querySelector('#thrtable tbody');
+for(let s=1;s<=S_MAX;s++){ const r=Math.max(2,thr(s)); tb.insertAdjacentHTML('beforeend',`<tr><td>${s}</td><td class="n">${r}</td><td class="n">${Math.floor((5*r+2)/3)}</td></tr>`); }
+/* copy buttons */
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{ navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1200);}); }));
+drawGrid(); drawPanel();
+</script>
+</body>
+</html>

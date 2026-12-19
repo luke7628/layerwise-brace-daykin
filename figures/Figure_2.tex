@@ -1,0 +1,27 @@
+% Figure 2: structure of the proof of Theorem 1.1(i).
+\documentclass[border=3pt]{standalone}
+\input{_pre}
+\begin{document}
+\begin{tikzpicture}[box/.style={draw,rounded corners=2pt,align=center,font=\footnotesize,inner sep=4pt,fill=white},
+  ar/.style={-{Stealth[length=5pt]},thick},lab/.style={font=\scriptsize\itshape,fill=white,inner sep=1pt}]
+  \node[box] (F) at (0,0) {non-trivial $r$-wise intersecting $\mathcal F\subseteq2^{[n]}$};
+  \node[box] (K) at (0,-1.3) {complex $\mathcal K$ with saving $e(\mathcal K)\le d=s-1$};
+  \node[box] (S) at (0,-2.6) {shifted complex $\mathcal K$, same face numbers};
+  \node[box] (Del) at (-3.6,-4.0) {$e(\mathcal K-1)\le d-1$};
+  \node[box] (Sup) at (3.6,-4.0) {$e(\mathcal K-1)=d$};
+  \node[box] (Ind) at (-3.6,-5.5) {induction on $d$ at fixed $b$\\ via $B_t(d)=B_t(d-1)+B_{t-1}(d-1)$};
+  \node[box] (W) at (3.6,-5.5) {all faces of size $\ge2$ lie in $[2d+1]$};
+  \node[box] (Top) at (1.4,-7.0) {$t=d+1$:\\ top layer, $f_{d+1}\le d+2$};
+  \node[box] (Cnt) at (5.4,-7.0) {$2\le t\le d$: forced packing,\\ first passage, counting};
+  \node[box] (Exc) at (5.4,-8.6) {excess bound: $D_1=0$, $D_2$,\\ recursion across layers, jumps};
+  \node[box,very thick,draw=cblue] (End) at (0,-10.1) {$f_t(\mathcal K)\le B_t(d)=\binom dt+b\binom d{t-1}$ for every $t$};
+  \draw[ar] (F) -- node[lab,right] {dictionary: complements} (K);
+  \draw[ar] (K) -- node[lab,right] {shifting} (S);
+  \draw[ar] (S) -| (Del); \draw[ar] (S) -| (Sup);
+  \draw[ar] (Del) -- node[lab,right] {deletion} (Ind);
+  \draw[ar] (Sup) -- node[lab,right] {support} (W);
+  \draw[ar] (W.south) -- ++(0,-0.35) -| (Top); \draw[ar] (W.south) -- ++(0,-0.35) -| (Cnt);
+  \draw[ar] (Cnt) -- (Exc);
+  \draw[ar] (Ind) |- (End); \draw[ar] (Top.south) -- (Top.south |- End.north); \draw[ar] (Exc) |- (End);
+\end{tikzpicture}
+\end{document}

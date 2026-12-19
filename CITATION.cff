@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "Computational checks for: A sharp layerwise Brace-Daykin theorem for multiply intersecting families"
+type: software
+version: "0.1.0"
+authors:
+  - family-names: Han
+    given-names: Sen
+    email: sen.han@student.unsw.edu.au
+repository-code: "https://github.com/luke7628/layerwise-brace-daykin"
+url: "https://luke7628.github.io/layerwise-brace-daykin/"
+keywords: [intersecting families, Brace-Daykin theorem, biased measure, shifting, cycle lemma]
+preferred-citation:
+  type: unpublished
+  title: "A sharp layerwise Brace-Daykin theorem for multiply intersecting families"
+  authors:
+    - family-names: Han
+      given-names: Sen
+  year: 2026
+  notes: "Manuscript"

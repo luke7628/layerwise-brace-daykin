@@ -1,0 +1,18 @@
+% Figure 4: residue classes mod l=3 in [8] forced by the face {2,5,8} (d=4, k=2).
+\documentclass[border=3pt]{standalone}
+\input{_pre}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[black!40] (0.6,0) -- (8.4,0);
+  \foreach \x/\c in {1/corange,2/cblue,3/cgreen,4/corange,5/cblue,6/cgreen,7/corange,8/cblue}
+    \node[circle,draw=\c,very thick,fill=white,inner sep=2pt,font=\small] (n\x) at (\x,0) {$\x$};
+  \foreach \x in {2,5,8} \node[circle,draw,thick,inner sep=6.6pt] at (\x,0) {};
+  \draw[cblue,very thick] (n2) to[bend left=55] (n5); \draw[cblue,very thick] (n5) to[bend left=55] (n8);
+  \draw[corange,very thick,dashed] (n1) to[bend right=55] (n4); \draw[corange,very thick,dashed] (n4) to[bend right=55] (n7);
+  \draw[cgreen,very thick,dotted] (n3) to[bend left=35] (n6);
+  \node[font=\footnotesize,cblue,right] at (8.5,0.55) {$R_0=\{2,5,8\}$, saves $2$};
+  \node[font=\footnotesize,corange!80!black,right] at (8.5,0) {$R_1=\{1,4,7\}$, saves $2$};
+  \node[font=\footnotesize,cgreen!80!black,right] at (8.5,-0.55) {$R_2=\{3,6\}$, saves $1$};
+  \node[font=\footnotesize,align=left,right] at (8.5,-1.25) {total saving $5=d+1$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,493 @@
+{
+ "script": "verify_bd_proof.py",
+ "args": [
+  "results/verify_bd_proof.json",
+  "9",
+  "600",
+  "1"
+ ],
+ "checks": {
+  "C_cycle_lemma_j<=14_l<=14_len<=60": true,
+  "A_row_forcing": {
+   "ok": true,
+   "rows": [
+    {
+     "d": 2,
+     "s": 3,
+     "t": 2,
+     "survivors": 10,
+     "formula5": 10,
+     "B_t": 11
+    },
+    {
+     "d": 3,
+     "s": 4,
+     "t": 2,
+     "survivors": 21,
+     "formula5": 21,
+     "B_t": 21
+    },
+    {
+     "d": 3,
+     "s": 4,
+     "t": 3,
+     "survivors": 18,
+     "formula5": 18,
+     "B_t": 19
+    },
+    {
+     "d": 4,
+     "s": 5,
+     "t": 2,
+     "survivors": 36,
+     "formula5": 36,
+     "B_t": 38
+    },
+    {
+     "d": 4,
+     "s": 5,
+     "t": 3,
+     "survivors": 50,
+     "formula5": 50,
+     "B_t": 52
+    },
+    {
+     "d": 4,
+     "s": 5,
+     "t": 4,
+     "survivors": 29,
+     "formula5": 29,
+     "B_t": 33
+    },
+    {
+     "d": 5,
+     "s": 6,
+     "t": 2,
+     "survivors": 55,
+     "formula5": 55,
+     "B_t": 55
+    },
+    {
+     "d": 5,
+     "s": 6,
+     "t": 3,
+     "survivors": 96,
+     "formula5": 96,
+     "B_t": 100
+    },
+    {
+     "d": 5,
+     "s": 6,
+     "t": 4,
+     "survivors": 89,
+     "formula5": 89,
+     "B_t": 95
+    },
+    {
+     "d": 5,
+     "s": 6,
+     "t": 5,
+     "survivors": 43,
+     "formula5": 43,
+     "B_t": 46
+    },
+    {
+     "d": 6,
+     "s": 7,
+     "t": 2,
+     "survivors": 78,
+     "formula5": 78,
+     "B_t": 81
+    },
+    {
+     "d": 6,
+     "s": 7,
+     "t": 3,
+     "survivors": 178,
+     "formula5": 178,
+     "B_t": 185
+    },
+    {
+     "d": 6,
+     "s": 7,
+     "t": 4,
+     "survivors": 219,
+     "formula5": 219,
+     "B_t": 235
+    },
+    {
+     "d": 6,
+     "s": 7,
+     "t": 5,
+     "survivors": 147,
+     "formula5": 147,
+     "B_t": 171
+    },
+    {
+     "d": 6,
+     "s": 7,
+     "t": 6,
+     "survivors": 60,
+     "formula5": 60,
+     "B_t": 67
+    },
+    {
+     "d": 7,
+     "s": 8,
+     "t": 2,
+     "survivors": 105,
+     "formula5": 105,
+     "B_t": 105
+    },
+    {
+     "d": 7,
+     "s": 8,
+     "t": 3,
+     "survivors": 277,
+     "formula5": 277,
+     "B_t": 287
+    },
+    {
+     "d": 7,
+     "s": 8,
+     "t": 4,
+     "survivors": 432,
+     "formula5": 432,
+     "B_t": 455
+    },
+    {
+     "d": 7,
+     "s": 8,
+     "t": 5,
+     "survivors": 401,
+     "formula5": 401,
+     "B_t": 441
+    },
+    {
+     "d": 7,
+     "s": 8,
+     "t": 6,
+     "survivors": 228,
+     "formula5": 228,
+     "B_t": 259
+    },
+    {
+     "d": 7,
+     "s": 8,
+     "t": 7,
+     "survivors": 80,
+     "formula5": 80,
+     "B_t": 85
+    },
+    {
+     "d": 8,
+     "s": 9,
+     "t": 2,
+     "survivors": 136,
+     "formula5": 136,
+     "B_t": 140
+    },
+    {
+     "d": 8,
+     "s": 9,
+     "t": 3,
+     "survivors": 432,
+     "formula5": 432,
+     "B_t": 448
+    },
+    {
+     "d": 8,
+     "s": 9,
+     "t": 4,
+     "survivors": 765,
+     "formula5": 765,
+     "B_t": 854
+    },
+    {
+     "d": 8,
+     "s": 9,
+     "t": 5,
+     "survivors": 945,
+     "formula5": 945,
+     "B_t": 1036
+    },
+    {
+     "d": 8,
+     "s": 9,
+     "t": 6,
+     "survivors": 685,
+     "formula5": 685,
+     "B_t": 812
+    },
+    {
+     "d": 8,
+     "s": 9,
+     "t": 7,
+     "survivors": 336,
+     "formula5": 336,
+     "B_t": 400
+    },
+    {
+     "d": 8,
+     "s": 9,
+     "t": 8,
+     "survivors": 103,
+     "formula5": 103,
+     "B_t": 113
+    },
+    {
+     "d": 9,
+     "s": 10,
+     "t": 2,
+     "survivors": 171,
+     "formula5": 171,
+     "B_t": 171
+    },
+    {
+     "d": 9,
+     "s": 10,
+     "t": 3,
+     "survivors": 604,
+     "formula5": 604,
+     "B_t": 624
+    },
+    {
+     "d": 9,
+     "s": 10,
+     "t": 4,
+     "survivors": 1336,
+     "formula5": 1336,
+     "B_t": 1386
+    },
+    {
+     "d": 9,
+     "s": 10,
+     "t": 5,
+     "survivors": 1836,
+     "formula5": 1836,
+     "B_t": 2016
+    },
+    {
+     "d": 9,
+     "s": 10,
+     "t": 6,
+     "survivors": 1756,
+     "formula5": 1756,
+     "B_t": 1974
+    },
+    {
+     "d": 9,
+     "s": 10,
+     "t": 7,
+     "survivors": 1105,
+     "formula5": 1105,
+     "B_t": 1296
+    },
+    {
+     "d": 9,
+     "s": 10,
+     "t": 8,
+     "survivors": 475,
+     "formula5": 475,
+     "B_t": 549
+    },
+    {
+     "d": 9,
+     "s": 10,
+     "t": 9,
+     "survivors": 129,
+     "formula5": 129,
+     "B_t": 136
+    }
+   ],
+   "candidates": 349416
+  },
+  "B_principal_ideals_d<=4": {
+   "ok": true,
+   "rows": [
+    {
+     "d": 1,
+     "t": 2,
+     "sets_with_principal_saving_le_d": 3,
+     "B_t": 3
+    },
+    {
+     "d": 2,
+     "t": 2,
+     "sets_with_principal_saving_le_d": 10,
+     "B_t": 11
+    },
+    {
+     "d": 2,
+     "t": 3,
+     "sets_with_principal_saving_le_d": 5,
+     "B_t": 5
+    },
+    {
+     "d": 3,
+     "t": 2,
+     "sets_with_principal_saving_le_d": 21,
+     "B_t": 21
+    },
+    {
+     "d": 3,
+     "t": 3,
+     "sets_with_principal_saving_le_d": 18,
+     "B_t": 19
+    },
+    {
+     "d": 3,
+     "t": 4,
+     "sets_with_principal_saving_le_d": 7,
+     "B_t": 6
+    },
+    {
+     "d": 4,
+     "t": 2,
+     "sets_with_principal_saving_le_d": 36,
+     "B_t": 38
+    },
+    {
+     "d": 4,
+     "t": 3,
+     "sets_with_principal_saving_le_d": 50,
+     "B_t": 52
+    },
+    {
+     "d": 4,
+     "t": 4,
+     "sets_with_principal_saving_le_d": 29,
+     "B_t": 33
+    },
+    {
+     "d": 4,
+     "t": 5,
+     "sets_with_principal_saving_le_d": 9,
+     "B_t": 8
+    }
+   ]
+  },
+  "D_exact_sweep": {
+   "ok": true,
+   "E_direct_equals_recursion_d<=150": true,
+   "final_inequality_all_1<=k<d<=D_formula": true,
+   "min_slack_over_C(d,k)": {
+    "value": "0",
+    "d": 3,
+    "k": 1
+   },
+   "closed_forms_6_and_allowance": true,
+   "max_partial_sum_D2": 1,
+   "Dk_le_0_k>=3": true,
+   "ineq_8": true,
+   "ratio_bound_9_k<=80_m<=80_and_monotone": true,
+   "necessity_pairs": true
+  },
+  "E_random_complexes": {
+   "ok": true,
+   "runs": [
+    {
+     "d": 2,
+     "n": 7,
+     "complexes": 200,
+     "deletion_branch": 178,
+     "support_branch": 22,
+     "max_f": [
+      1,
+      7,
+      11,
+      5,
+      0,
+      0,
+      0,
+      0
+     ],
+     "B": [
+      1,
+      7,
+      11,
+      5,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "d": 3,
+     "n": 9,
+     "complexes": 80,
+     "deletion_branch": 79,
+     "support_branch": 1,
+     "max_f": [
+      1,
+      9,
+      21,
+      19,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "B": [
+      1,
+      9,
+      21,
+      19,
+      6,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "d": 4,
+     "n": 12,
+     "complexes": 12,
+     "deletion_branch": 12,
+     "support_branch": 0,
+     "max_f": [
+      1,
+      12,
+      38,
+      35,
+      8,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "B": [
+      1,
+      12,
+      38,
+      52,
+      33,
+      8,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ "all_ok": true,
+ "seconds": 19.4,
+ "env": {
+  "python": "3.11.9"
+ },
+ "script_sha256": "b16588abb3c0d81c550db92df1e9cba700d84c4d3289df2a054cb6153912b816"
+}

@@ -1,0 +1,22 @@
+% Figure 5: the walks of Lemma (First passage) for A={2,5}, d=4: (a) l=2, m=7; (b) l=3, m=8.
+\documentclass[border=3pt]{standalone}
+\input{_pre}
+\newcommand{\panel}[5]{% #1 shift, #2 l, #3 steps, #4 path, #5 labels
+\begin{scope}[xshift=#1,x=0.62cm,y=0.62cm]
+  \draw[->] (0,0) -- (#3+0.6,0) node[right,font=\scriptsize] {step};
+  \draw[->] (0,-0.6) -- (0,3.6);
+  \foreach \h in {1,2,3} \draw (0,\h) -- ++(-0.12,0) node[left,font=\scriptsize] {\h};
+  \draw[dashed,thick,black!55] (0,#2) -- (#3+0.4,#2) node[right,font=\scriptsize] {$\ell=#2$};
+  \foreach \t/\lab in {#5} \node[font=\scriptsize,black!70] at (\t-0.5,-0.45) {\lab};
+  \foreach \q in {1,2,3} {\pgfmathtruncatemacro{\tt}{\q*#2}\ifnum\tt<#3 \draw[black!40] (\tt,-0.15) -- (\tt,3.3);\else\ifnum\tt=#3 \draw[black!40] (\tt,-0.15) -- (\tt,3.3);\fi\fi}
+  \draw[cblue,very thick] #4;
+\end{scope}}
+\begin{document}
+\begin{tikzpicture}
+  \panel{0cm}{2}{6}{(0,0)--(1,1)--(2,0)--(3,1)--(4,2)--(5,1)--(6,2)}{1/6,2/\textbf{5},3/4,4/3,5/\textbf{2},6/1}
+  \node[circle,fill=cverm,inner sep=2pt] at (4*0.62,2*0.62) {};
+  \node[font=\small,align=center] at (2.0,-1.1) {(a) $\ell=2$, $m=7$: first passage at $\tau=4$, so $j=1$};
+  \panel{7.2cm}{3}{7}{(0,0)--(1,1)--(2,2)--(3,0)--(4,1)--(5,2)--(6,0)--(7,1)}{1/7,2/6,3/\textbf{5},4/4,5/3,6/\textbf{2},7/1}
+  \node[font=\small,align=center] at (7.2+2.3,-1.1) {(b) $\ell=3$, $m=8$: height $3$ never reached};
+\end{tikzpicture}
+\end{document}
