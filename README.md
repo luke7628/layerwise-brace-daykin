@@ -86,7 +86,7 @@ python code/check_bd.py --enumerate-d 9 --formula-d 150
 
 ### `code/BD_referee_checks.py`
 
-Standard library only. Runtime is about 25–35 s (35.2 s for the run in `results/`). Written by the author for revision 0.2. It checks the following:
+Standard library only. Runtime is about 25–35 s (35.2 s for the run in `results/`). Written by the author for revision 0.2; the name refers to checks prepared for refereeing, not to a referee. Its comments use the numbering of that draft: its Proposition 4.4 is Proposition 5.4 and its Lemma 5.2 is Lemma 6.2 of the current paper. It checks the following:
 
 - the double sum directly, through d = 600;
 - all shifted complexes with saving at most d, for the parameter pairs printed in its output (for d = 4 on nine points there are 224,559), giving the maximal layer vectors used in Table 1;
@@ -110,7 +110,7 @@ Its output is in `results/BD_referee_checks.txt`.
 | Table 1 for t = 5: B_5(4) = 8 and the bound 6 | B_5(4) = 8 by the formula. The bound 6 is Lemma 4.2, which is proved in the paper; the computational check `4_top_layer` in `results/check_bd_corollaries.json` covers only d ≤ 3. The exact maximum on nine points is 6, from the frontier in `results/BD_referee_checks.txt` |
 | The two forms of the threshold in Theorem 1.1, Remark 1.6, the μ_p formula, Corollary 1.4 | `results/check_bd_corollaries.json`, checks 1, 2, 3 and 5 |
 
-A fresh clone reproduces every file in `results/` exactly, apart from the runtime and the output path (checked on 2026-12-20 with Python 3.11.9 and networkx 3.6.1). Each JSON file records the SHA-256 of the script that produced it.
+A fresh clone reproduces every file in `results/` exactly, apart from the runtime, the output path and line endings (checked on 2026-12-20 with Python 3.11.9 and networkx 3.6.1). The committed outputs were produced on Windows and have CRLF line endings, so on Linux or macOS compare them with `diff --strip-trailing-cr`. Each JSON file records the SHA-256 of the script that produced it.
 
 ## Reproduce
 
@@ -143,7 +143,7 @@ The results in `results/` were produced with Python 3.11.9 and networkx 3.6.1. A
   author = {Sen Han},
   title  = {A sharp layerwise {B}race--{D}aykin theorem for multiply intersecting families},
   year   = {2026},
-  note   = {Preprint},
+  note   = {Preprint, version 2},
   url    = {https://github.com/luke7628/layerwise-brace-daykin}
 }
 ```

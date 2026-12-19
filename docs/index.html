@@ -97,7 +97,7 @@ footer{border-top:1px solid var(--rule);padding:18px 0 40px;font:13px/1.6 var(--
   <h1>A Sharp Layerwise Brace–Daykin Theorem for Multiply Intersecting Families</h1>
   <div class="byline"><b>Sen Han</b> · <a href="mailto:sen.han@student.unsw.edu.au">sen.han@student.unsw.edu.au</a> · <a href="https://github.com/luke7628">github.com/luke7628</a> · <a href="https://orcid.org/0009-0003-8602-7457" title="ORCID iD"><svg viewBox="0 0 16 16" width="13" height="13" style="vertical-align:-2px;margin-right:3px" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#A6CE39"/><path d="M5.2 6.3h1.1v5.2H5.2zM5.75 4.3a.68.68 0 1 1 0 1.36.68.68 0 0 1 0-1.36zM7.3 6.3h2c1.9 0 2.9 1.2 2.9 2.6 0 1.5-1.1 2.6-2.9 2.6h-2zm1.1 1v3.2h.8c1.3 0 1.9-.8 1.9-1.6 0-.9-.6-1.6-1.9-1.6z" fill="#fff"/></svg>0009-0003-8602-7457</a></div>
   <nav class="links" aria-label="Links">
-    <a class="btn" href="https://github.com/luke7628/layerwise-brace-daykin/blob/main/paper/layerwise-brace-daykin.pdf" title="Preprint, 20 December 2026"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13"/></svg>Paper PDF</a>
+    <a class="btn" href="https://github.com/luke7628/layerwise-brace-daykin/blob/main/paper/layerwise-brace-daykin.pdf" title="Preprint (version 2), 20 December 2026"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13"/></svg>Paper PDF</a>
     <!-- TODO: arXiv link -->
     <span class="btn soon" title="arXiv identifier to be added"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 3l10 10M13 3L3 13"/></svg>arXiv <small>to be added</small></span>
     <a class="btn" href="https://github.com/luke7628/layerwise-brace-daykin"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 .2a8 8 0 0 0-2.5 15.6c.4.1.5-.2.5-.4v-1.4c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.5 7.5 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 .2z"/></svg>Code &amp; data</a>
@@ -112,7 +112,7 @@ footer{border-top:1px solid var(--rule);padding:18px 0 40px;font:13px/1.6 var(--
 <main class="wrap">
 <section id="abstract">
   <h2>Abstract</h2>
-  <p>Let $n=r+s$ with $r\ge2$ and $s\ge1$. A family of subsets of $[n]$ is <i>$r$-wise intersecting</i> if any $r$ members share an element, and <i>non-trivial</i> if no element lies in every member. Fix an $(r+1)$-set $B$. We prove that the Brace–Daykin family $\mathcal{BD}_r=\{F\subseteq[n]:|F\cap B|\ge r\}$ maximises the $p$-biased measure among all such families simultaneously for every $p\in[0,1]$ if and only if $n\le\lfloor(5r+2)/3\rfloor$. In this range $\mathcal{BD}_r$ maximises the size of every layer and hence the probability under every exchangeable distribution. For $r\ge3$ and $0&lt;p&lt;1$ the maximiser is unique. We also characterise equality for non-trivial uniform families and determine the sharp range of the Engbers–Erey bound on independent sets for hypergraphs with a lower bound on their chromatic number.</p>
+  <p>Let $n=r+s$ with $r\ge2$ and $s\ge1$. A family of subsets of $[n]$ is <i>$r$-wise intersecting</i> if any $r$ members share an element, and <i>non-trivial</i> if no element lies in every member. We ask when a single such family maximises the $p$-biased measure simultaneously for every $p\in[0,1]$. Fix an $(r+1)$-set $B$. We prove that the Brace–Daykin family $\mathcal{BD}_r=\{F\subseteq[n]:|F\cap B|\ge r\}$ does so if and only if $n\le\lfloor(5r+2)/3\rfloor$, and that for larger $n$ no family does. In this range $\mathcal{BD}_r$ maximises the size of every layer and hence the probability under every exchangeable distribution. For $r\ge3$ and $0&lt;p&lt;1$ the maximiser is unique. We also characterise equality for non-trivial uniform families, which confirms a conjecture of O'Neill and Verstraëte in this range, and determine the sharp range of the Engbers–Erey bound on independent sets for hypergraphs with a lower bound on their chromatic number.</p>
 </section>
 
 <section id="theorem">
@@ -121,8 +121,9 @@ footer{border-top:1px solid var(--rule);padding:18px 0 40px;font:13px/1.6 var(--
     <span class="lab">THEOREM 1.1</span>
     <p>Let $r\ge2$, $s\ge1$ and $n=r+s$. If $r\ge\lceil 3s/2\rceil-1$, equivalently $n\le\lfloor(5r+2)/3\rfloor$, then every non-trivial $r$-wise intersecting family $\mathcal F\subseteq 2^{[n]}$ satisfies
     $$|\mathcal F^{(n-t)}|\;\le\;|\mathcal{BD}_r^{(n-t)}|\;=\;\binom{s-1}{t}+(r+1)\binom{s-1}{t-1}\qquad\text{for every }t,$$
-    and therefore $\mu_p(\mathcal F)\le p^r(r+1-rp)$ for every $p\in[0,1]$. If $r\le\lceil 3s/2\rceil-2$, some non-trivial $r$-wise intersecting family beats $\mathcal{BD}_r$ for all $p$ close to $1$.</p>
+    and therefore $\mu_p(\mathcal F)\le p^r(r+1-rp)$ for every $p\in[0,1]$. If $r\le\lceil 3s/2\rceil-2$, some non-trivial $r$-wise intersecting family beats $\mathcal{BD}_r$ for all $p$ close to $1$, and no single family is optimal for every $p$.</p>
   </div>
+  <p class="small muted">Known before, for fixed $n$: optimality of $\mathcal{BD}_r$ at $p=1/2$ (Brace–Daykin 1971), for $1/r\le p\le 2/(r+2)$ (Ahlswede–Khachatrian), for $1/3\le p\le1/2$ when $r=3$ (Tokushige 2024) and for $|p-1/2|&lt;\varepsilon_r$ when $r\ge8$ (Tokushige 2008). The theorem covers all $p$ at once; its threshold is decided near $p=1$.</p>
 </section>
 
 <section id="explore">
@@ -175,7 +176,7 @@ footer{border-top:1px solid var(--rule);padding:18px 0 40px;font:13px/1.6 var(--
   <div class="grid2">
     <div><b>Uniqueness.</b> For $r\ge3$, equality for some $0&lt;p&lt;1$ forces $\mathcal F=\mathcal{BD}_r$ (up to the choice of $B$); at $(r,s)=(2,2)$ there is a second maximiser.</div>
     <div><b>Exchangeable laws.</b> $\mathcal{BD}_r$ maximises $\pi(\mathcal F)$ for every permutation-invariant probability $\pi$.</div>
-    <div><b>Uniform families.</b> The maximum non-trivial $r$-wise intersecting $k$-uniform family, with all extremal families, for every feasible $k$.</div>
+    <div><b>Uniform families.</b> The maximum non-trivial $r$-wise intersecting $k$-uniform family, with all extremal families, for every feasible $k$. This confirms the conjecture of O'Neill and Verstraëte (J. Combin. Theory Ser. A, 2021) in this range.</div>
     <div><b>Hypergraph colouring.</b> $i_t(H)\le\binom{n-k}{t}+k\binom{n-k}{t-1}$ for $\chi(H)\ge k$ holds for all $t$ iff $n\le\lfloor(5k-3)/3\rfloor$.</div>
     <div><b>Voting.</b> The exact cost of excluding dummy voters in games with Nakamura number above $r$ and no veto player.</div>
     <div><b>Quorums.</b> Sharp maximum availability $p^r(r+1-rp)$ for quorum systems in which any $r$ quorums meet.</div>
