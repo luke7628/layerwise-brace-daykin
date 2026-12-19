@@ -4,7 +4,7 @@
 
 [Project page](https://luke7628.github.io/layerwise-brace-daykin/) · Paper (PDF): *coming soon* · arXiv: *to be added* · Zenodo DOI: *to be added*
 
-This repository contains the code, the outputs and the figures for the paper. The proofs in the paper do not depend on any computation. The programs here check the ingredients of the proof independently, using exact integer arithmetic.
+This repository contains the code, the outputs and the figures for the paper. "Brace–Daykin" refers to the covering theorem of A. Brace and D. E. Daykin, *Bull. Aust. Math. Soc.* 5 (1971) 197–202, on multiply intersecting families. It is unrelated to braces in the sense of Rump (Yang–Baxter equation) and to the Ahlswede–Daykin four-functions inequality. The proofs in the paper do not depend on any computation. The programs here check the ingredients of the proof independently, using exact integer arithmetic.
 
 ## The result
 
@@ -94,6 +94,23 @@ Standard library only. Runtime is about 25–35 s (35.2 s for the run in `result
 - the voting constructions through n = 12 (Corollary 9.2).
 
 Its output is in `results/BD_referee_checks.txt`.
+
+## Where each number in the paper comes from
+
+| Statement in the paper | File and field |
+|---|---|
+| App. A: 349,416 subsets of [2d+1] of sizes 2 to d, for 2 ≤ d ≤ 9 | `results/verify_bd_proof.json`, `checks.A_row_forcing.candidates` |
+| App. A: 1,972 of them have maximum at most d+1 | These are the t-subsets of [d+1], so the count is Σ_{d=2}^{9} (2^{d+1} − d − 3) = 1,972. The script counts them inside `survivors` without printing them separately |
+| App. A: survivor counts agree with Proposition 5.4 | `checks.A_row_forcing.rows[*]`: `survivors` = `formula5` ≤ `B_t` (13,466 in total) |
+| App. A: dynamic programme for Corollary 3.7 | `checks.C_cycle_lemma_j<=14_l<=14_len<=60` |
+| App. A: bounds and recurrence of Section 6 up to d = 600 | `checks.D_exact_sweep`; also `results/BD_referee_checks.txt` (direct sums through d = 600) |
+| App. A: 292 random complexes | `checks.E_random_complexes.runs[*].complexes` (200 + 80 + 12) |
+| App. A, Table 1 last row: 224,559 shifted complexes on nine points, exact maxima 36, 35, 21, 6 | `results/BD_referee_checks.txt`, line `d=4 n=9 shifted=224559 frontier=...` |
+| Table 1 rows 1–2 for t = 2, 3, 4: B_t(4) = 38, 52, 33 and the support bound 36, 50, 29 | `checks.A_row_forcing.rows` with d = 4: `B_t` and `survivors` |
+| Table 1 for t = 5: B_5(4) = 8 and the bound 6 | B_5(4) = 8 by the formula. The bound 6 is Lemma 4.2, which is proved in the paper; the computational check `4_top_layer` in `results/check_bd_corollaries.json` covers only d ≤ 3. The exact maximum on nine points is 6, from the frontier in `results/BD_referee_checks.txt` |
+| The two forms of the threshold in Theorem 1.1, Remark 1.6, the μ_p formula, Corollary 1.4 | `results/check_bd_corollaries.json`, checks 1, 2, 3 and 5 |
+
+A fresh clone reproduces every file in `results/` exactly, apart from the runtime and the output path (checked on 2026-12-20 with Python 3.11.9 and networkx 3.6.1). Each JSON file records the SHA-256 of the script that produced it.
 
 ## Reproduce
 
