@@ -1,0 +1,627 @@
+% A sharp layerwise Brace--Daykin theorem for multiply intersecting families.
+% Sen Han. Preprint, 20 December 2026. LaTeX source of paper/layerwise-brace-daykin.pdf.
+% Compile from this folder with pdflatex, three times. The figures are read from ../../figures/.
+\documentclass[preprint,12pt]{elsarticle}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\graphicspath{{../../}}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A sharp layerwise Brace--Daykin theorem for multiply intersecting families},pdfauthor={Sen Han}}
+\journal{Journal of Combinatorial Theory, Series A}
+\makeatletter
+\def\ps@pprintTitle{\let\@oddhead\@empty\let\@evenhead\@empty
+  \def\@oddfoot{\footnotesize\itshape Preprint, 20 December 2026\hfill}\let\@evenfoot\@oddfoot}
+\makeatother
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\BD}{\mathcal{BD}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\sv}{e}
+
+\begin{document}
+
+\begin{frontmatter}
+\title{A sharp layerwise Brace--Daykin theorem for multiply intersecting families}
+\author{Sen Han\corref{cor1}}
+\ead{sen.han@student.unsw.edu.au}%
+\cortext[cor1]{Corresponding author.}
+\affiliation{organization={Independent researcher},%
+  city={Sydney}, state={NSW}, country={Australia}} %
+
+\begin{abstract}
+Let $n=r+s$ with $r\ge2$ and $s\ge1$. A family of subsets of $[n]$ is $r$-wise intersecting if any $r$ members have a common element, and non-trivial if no element belongs to every member. Fix an $(r+1)$-set $B$. We prove that the Brace--Daykin family $\BD_r=\{F\subseteq[n]:|F\cap B|\ge r\}$ maximises the $p$-biased measure among all such families simultaneously for every $p\in[0,1]$ if and only if $n\le\lfloor(5r+2)/3\rfloor$. In this range $\BD_r$ maximises the size of every layer and hence the probability under every exchangeable distribution. The maximiser is unique up to isomorphism for $r\ge3$ and $0<p<1$. We also characterise equality for non-trivial uniform families. The threshold comes from the Erd\H{o}s--Gallai matching bound on complements of size two. A reduction to $2s-1$ points, a first-passage count and an induction across layers show that no other layer requires a stronger restriction. This gives the sharp range of the Engbers--Erey bound on independent sets for hypergraphs with a lower bound on their chromatic number.
+\end{abstract}
+
+\begin{keyword}
+intersecting families \sep Brace--Daykin theorem \sep biased measure \sep shifting \sep cycle lemma \sep Erd\H{o}s--Gallai theorem \sep independent sets
+\MSC[2020] 05D05 \sep 05C65 \sep 05C69 \sep 05A19
+\end{keyword}
+\end{frontmatter}
+
+\section{Introduction}
+
+\subsection{Background}
+For integers $r\ge2$ and $n\ge r+1$, a family $\cF\subseteq 2^{[n]}$ is \emph{$r$-wise intersecting} if $F_1\cap\dots\cap F_r\neq\emptyset$ for all $F_1,\dots,F_r\in\cF$ (repetitions allowed). It is \emph{non-trivial} if $\bigcap_{F\in\cF}F=\emptyset$. Fix an $(r+1)$-set $B\subseteq[n]$. The \emph{Brace--Daykin family}
+\[
+\BD_r=\BD_r(n,B)=\{F\subseteq[n]:\ |B\setminus F|\le1\}
+\]
+is non-trivial and $r$-wise intersecting since $r$ members omit at most $r$ points of $B$ in total. Brace and Daykin~\cite{BD71} proved that no non-trivial $r$-wise intersecting family on $[n]$ has more members than $\BD_r$, and for $r\ge3$ the family $\BD_r$ is the unique extremal family up to isomorphism (see~\cite[Theorem~1]{To08}). We refer to the survey~\cite{FT16} for background on multiply intersecting families.
+
+For $0\le p\le1$ and $q=1-p$ the $p$-biased measure is $\mu_p(\cF)=\sum_{F\in\cF}p^{|F|}q^{\,n-|F|}$, and
+\begin{equation}\label{eq:muBD}
+\mu_p(\BD_r)=p^{r+1}+(r+1)p^rq=p^r\,(r+1-rp).
+\end{equation}
+Frankl and Tokushige~\cite{FT06} studied the supremum $M_r(p)$ of $\mu_p(\cF)$ over all ground set sizes and all non-trivial $r$-wise intersecting families. They proved that $M_r(p)=\mu_p(\BD_r)$ throughout some interval $[1/2,1/2+\varepsilon_r]$ for $r\ge13$, and that no such interval exists for $r\le5$. For $r\ge8$, Tokushige~\cite[Theorems~2 and~3]{To08} proved optimality and uniqueness up to isomorphism for every $n\ge r+1$ when $|p-1/2|<\varepsilon_r$, and a uniform analogue for $|k/n-1/2|<\varepsilon_r$ and $n>n_r$. Tokushige~\cite[Theorem~3]{To24} determined $M_3(p)$ for every $p$. This last quantity is the limit of the fixed-$n$ maxima as $n$ tends to infinity.
+
+We ask how large a ground set permits a single family to be optimal for \emph{every} $p\in[0,1]$. Write $n=r+s$ with $s\ge1$. When $p$ is close to $1$, the first layer on which two upward closed non-trivial families can differ is the layer of size $n-2$. Its extremal problem is a graph matching problem. We show that the threshold found on this layer suffices for every layer.
+
+\subsection{Main results}
+For a family $\cF\subseteq2^{[n]}$ write $\cF^{(k)}=\{F\in\cF:|F|=k\}$ for its $k$-th layer.
+
+\begin{theorem}\label{thm:main}
+Let $r\ge2$, $s\ge1$ and $n=r+s$.
+\begin{enumerate}[label=(\roman*)]
+\item If $r\ge\lceil 3s/2\rceil-1$, then every non-trivial $r$-wise intersecting family $\cF\subseteq2^{[n]}$ satisfies
+\begin{equation}\label{eq:layer}
+|\cF^{(n-t)}|\ \le\ |\BD_r^{(n-t)}|\ =\ \binom{s-1}{t}+(r+1)\binom{s-1}{t-1}\qquad\text{for every } t\ge0.
+\end{equation}
+Consequently $\mu_p(\cF)\le p^r(r+1-rp)$ for every $p\in[0,1]$.
+\item If $r\le\lceil 3s/2\rceil-2$, then there is a non-trivial $r$-wise intersecting family $\cF\subseteq2^{[n]}$ and $p_0<1$ such that $\mu_p(\cF)>\mu_p(\BD_r)$ for all $p\in(p_0,1)$.
+\end{enumerate}
+\end{theorem}
+
+Here and throughout, $\binom{a}{b}=0$ unless $0\le b\le a$. The condition $r\ge\lceil 3s/2\rceil-1$ is equivalent to $n\le\lfloor(5r+2)/3\rfloor$. Figure~\ref{fig:phase} shows the range of Theorem~\ref{thm:main}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/Figure_1.pdf}
+\caption{Parameter range of Theorem~\ref{thm:main}. Filled points satisfy $r\ge\lceil3s/2\rceil-1$; there $\BD_r$ maximises every layer and hence $\mu_p$ for every $p$. At open points some family beats $\BD_r$ for all $p$ close to $1$. The square marks $(r,s)=(2,2)$, where the maximiser is not unique (Remark~\ref{rem:r2}).}
+\label{fig:phase}
+\end{figure}
+
+\begin{corollary}[Uniqueness]\label{cor:unique}
+Let $r\ge3$ and $r\ge\lceil3s/2\rceil-1$. If a non-trivial $r$-wise intersecting family $\cF\subseteq 2^{[r+s]}$ satisfies $\mu_p(\cF)=\mu_p(\BD_r)$ for some $0<p<1$, then $\cF=\BD_r(n,B)$ for some $(r+1)$-set $B$.
+\end{corollary}
+
+Remark~\ref{rem:r2} gives the exception at $r=2$.
+
+\begin{corollary}[Exchangeable distributions]\label{cor:exch}
+Let $r\ge\lceil3s/2\rceil-1$ and let $\pi$ be a probability measure on $2^{[r+s]}$ that is invariant under permutations of $[r+s]$. Then $\pi(\cF)\le\pi(\BD_r)$ for every non-trivial $r$-wise intersecting family $\cF$.
+\end{corollary}
+
+Corollary~\ref{cor:exch} covers $\mu_p$, the uniform measure on $k$-sets, mixtures $\int\mu_p\,d\nu(p)$, and every other exchangeable model. Its special case below is the uniform version of the problem.
+
+\begin{corollary}[Uniform families]\label{cor:uniform}
+Let $r\ge\lceil3s/2\rceil-1$, $n=r+s$ and $r\le k\le n-1$. Every non-trivial $r$-wise intersecting family $\cF\subseteq\binom{[n]}{k}$ satisfies
+\[
+|\cF|\le\binom{s-1}{n-k}+(r+1)\binom{s-1}{n-k-1},
+\]
+with equality if and only if $\cF=\BD_r(n,B)^{(k)}$ for some $(r+1)$-set $B$. For $k<r$ or $k=n$ there is no non-trivial $r$-wise intersecting $k$-uniform family on $[n]$.
+\end{corollary}
+
+Frankl and Wang~\cite[\S7]{FW25} ask for the maximum size $m^*(n,k,r,1)$ of a non-trivial $r$-wise intersecting $k$-uniform family. For $r=2$ and $n>2k$, see Hilton and Milner~\cite{HM67}. For $r=3$, see~\cite{FW23,To23}. Tokushige~\cite{To08} treats $r\ge8$ and $k/n$ close to $1/2$ for sufficiently large $n$. Corollary~\ref{cor:uniform} determines the maximum and all extremisers for every feasible $k$ in the range $n\le\lfloor(5r+2)/3\rfloor$. Here non-triviality is imposed on the uniform family itself.
+
+For a hypergraph $H$, write $i_t(H)$ for the number of independent $t$-sets and $\chi(H)$ for the least number of colours in a colouring with no monochromatic edge. Engbers and Erey~\cite[Theorem~1.6]{EE18} proved that every graph $G$ of order $n$ and chromatic number $k$ satisfies $i_t(G)\le\binom{n-k}{t}+k\binom{n-k}{t-1}$ for all $t$. We determine the range in which the same bound holds for hypergraphs.
+
+\begin{theorem}\label{thm:hyper}
+Let $k\ge2$ and $n\ge k$. If $n\le\lfloor(5k-3)/3\rfloor$, then every hypergraph $H$ on $n$ vertices whose edges have size at least $2$ and with $\chi(H)\ge k$ satisfies
+\[
+i_t(H)\le\binom{n-k}{t}+k\binom{n-k}{t-1}\qquad\text{for all } t\ge0.
+\]
+Equality holds simultaneously for all $t$ for the graph consisting of $K_k$ and $n-k$ isolated vertices. If $n>\lfloor(5k-3)/3\rfloor$, there is such a hypergraph with $\chi(H)\ge k$ violating the bound for $t=2$.
+\end{theorem}
+
+\begin{remark}[The Erd\H{o}s--Gallai threshold]\label{rem:EG}
+Write $d=s-1$ and $w=\min\{n,2d+1\}$. The complements of members of size $n-2$ form a graph of matching number at most $d$ by Section~\ref{sec:prelim}. Its number of edges is at most
+\[
+ \max\left\{\binom w2,\ \binom d2+d(n-d)\right\}
+\]
+by Erd\H{o}s and Gallai~\cite{EG59}, with the trivial complete-graph bound when $n<2d+1$. The first construction is a clique on $w$ vertices with the remaining vertices isolated. The second is a clique on $d$ vertices joined to an independent set, exactly the graph of missing pairs for $\BD_r$. For $d\ge1$ and $n\ge2d+1$, the first count minus the second is $d(3(d+1)/2-(n-d))$. Thus the second count is at least the first precisely when $r+1\ge3s/2$. For $n<2d+1$ the first count is larger by $\binom{r+1}2$. For $d=0$ both counts vanish.
+\end{remark}
+
+\subsection{What is new}
+Theorem~\ref{thm:main} determines, for every fixed ground set, when a single non-trivial $r$-wise intersecting family maximises $\mu_p$ for all $p\in[0,1]$. To our knowledge, optimality of $\BD_r$ on a fixed ground set was previously known only for $p$ in a neighbourhood of $1/2$: at $p=1/2$ by Brace and Daykin~\cite{BD71}, and for $r\ge8$ and $|p-1/2|<\varepsilon_r$ by Tokushige~\cite{To08}. For $r=3$ the limit over all ground sets is known for every $p$~\cite{To24}. Our threshold is exact, and it comes from a single obstruction, the Erd\H{o}s--Gallai switch on the pair layer. Corollary~\ref{cor:uniform} determines the quantity $m^*(n,k,r,1)$ of Frankl and Wang~\cite{FW25}, together with all extremal families, for every feasible $k$ whenever $n\le\lfloor(5r+2)/3\rfloor$. Theorem~\ref{thm:hyper} gives the sharp range of the Engbers--Erey bound for hypergraphs.
+
+The proof is elementary. Its new ingredient is a comparison across layers. Frankl's walk lemma bounds each layer on $2d+1$ points by a sum of Raney numbers. A hockey-stick recursion then shows that this bound stays below the Brace--Daykin numbers on every layer as soon as it does so on pairs. Together with a reduction to $2d+1$ points by vertex deletion and shifting, this turns a single-layer obstruction into a layerwise theorem.
+
+\subsection{Organisation}
+Section~\ref{sec:idea} derives the threshold and the structure of the proof from the original question, with figures and a worked example. It contains no proofs and may be skipped. Section~\ref{sec:prelim} introduces complexes, savings, shifting and the cycle lemma. Section~\ref{sec:reduction} reduces the problem to $2d+1$ points, Section~\ref{sec:count} counts the faces that can occur there, and Section~\ref{sec:excess} compares the count with the target. Section~\ref{sec:proof} completes the proof and shows necessity. Section~\ref{sec:cor} treats equality and the corollaries, and Section~\ref{sec:remarks} contains open problems and applications. The counting step is a direct form of Frankl's walk method~\cite{Fr78,Fr87,FT05,FW25}; see Remark~\ref{rem:walk}.
+
+\section{How the threshold and the proof arise}\label{sec:idea}
+This section follows the argument in the order in which its ideas present themselves, starting from the question of a single family that is optimal for every $p$. Nothing here is used later, and every claim is proved in Sections~\ref{sec:prelim}--\ref{sec:proof}. Figure~\ref{fig:roadmap} summarises the structure of the proof.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/Figure_2.pdf}
+\caption{Structure of the proof of Theorem~\ref{thm:complex}, the complex form of Theorem~\ref{thm:main}(i). Arrow labels name the steps used: the dictionary (Lemma~\ref{lem:dict}), shifting (Lemma~\ref{lem:shift}), deletion~\eqref{eq:del}, the support lemma (Lemma~\ref{lem:support}), the top layer (Lemma~\ref{lem:top}), counting (Lemmas~\ref{lem:rows} and~\ref{lem:walk}, Proposition~\ref{prop:count}) and the excess bound (Lemma~\ref{lem:excess}).}
+\label{fig:roadmap}
+\end{figure}
+
+\subsection{From every \texorpdfstring{$p$}{p} to every layer}\label{ss:layers}
+We may assume that $\cF$ is closed upwards, since the upward closure is again non-trivial and $r$-wise intersecting. Write $f_t=|\cF^{(n-t)}|$ and $x=q/p$. Then
+\[
+p^{-n}\mu_p(\cF)=\sum_{t\ge0}f_t\,x^t .
+\]
+As $p\to1$ we have $x\to0$, so families are compared lexicographically through $(f_0,f_1,f_2,\dots)$. Every non-trivial upward closed family has $f_0=1$ and $f_1=n$, since each point is missed by some member and every superset of a member is a member. The first layer on which two families can differ is therefore $t=2$, formed by the members of size $n-2$. Conversely, a family that maximises every $f_t$ at once is optimal for every $p$ and for every exchangeable law. So we look for a layerwise statement, and the pair layer is its first test.
+
+\subsection{Complements, savings and the pair layer}\label{ss:pairs}
+It is convenient to record what a family misses. The complements of the members of $\cF$ form a complex $\cK$, a family closed under taking subsets, which contains every singleton; $f_t$ counts its faces of size $t$. Members $F_1,\dots,F_r$ have empty intersection exactly when their complements cover $[n]$. A cover by faces can be refined to a partition into faces, and a partition into $n-\sigma$ faces \emph{saves} $\sigma$ parts compared with the partition into singletons. Hence $\cF$ is $r$-wise intersecting if and only if no partition of $[n]$ into faces saves more than $d=s-1$ parts (Lemmas~\ref{lem:cover} and~\ref{lem:dict}). For $\BD_r$ the faces are the sets with at most one point outside a fixed $d$-set $D$, so there are $B_t(d)=\binom dt+b\binom d{t-1}$ faces of size $t$, where $b=r+1=n-d$.
+
+The faces of size two form a graph, and a matching with $e$ edges saves $e$ parts, so this graph has matching number at most $d$. The Erd\H{o}s--Gallai theorem offers two candidates for the largest such graph: a clique on $2d+1$ vertices, and all pairs meeting a $d$-set (Figure~\ref{fig:eg}). The second is exactly the pair layer of the complex of $\BD_r$. By Remark~\ref{rem:EG} it is at least as large as the first precisely when $b\ge3(d+1)/2$, that is, when $r\ge\lceil3s/2\rceil-1$. This explains part~(ii) of Theorem~\ref{thm:main} and the form of the threshold. Part~(i) says more: no layer with $t\ge3$ demands a stronger condition. The rest of this section explains why.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/Figure_3.pdf}
+\caption{The two extremal graphs of the Erd\H{o}s--Gallai theorem for $n=7$ vertices and matching number at most $d=2$. (a) A clique on $2d+1$ vertices. (b) All pairs meeting a $d$-set $D$; this is the graph of complements of size two of $\BD_r$ with $b=n-d=5$. Graph~(b) has at least as many edges as graph~(a) exactly when $b\ge3(d+1)/2$.}
+\label{fig:eg}
+\end{figure}
+
+\subsection{Pascal's rule suggests deleting a vertex}\label{ss:pascal}
+The target numbers satisfy Pascal's rule
+\[
+B_t(d)=B_t(d-1)+B_{t-1}(d-1).
+\]
+For the complex $\cK_D$ of $\BD_r$ this identity has a meaning. If $v\in D$, the faces avoiding $v$ form the complex of a Brace--Daykin family on $n-1$ points with the $(d-1)$-set $D\setminus\{v\}$, and the faces containing $v$ correspond, after removing $v$, to faces of the same smaller complex. For an arbitrary complex the same split gives the inequality~\eqref{eq:del},
+\[
+f_t(\cK)\le f_t(\cK-v)+f_{t-1}(\cK-v).
+\]
+If some vertex $v$ satisfies $\sv(\cK-v)\le d-1$, induction on $d$ with $b$ fixed bounds both terms, and Pascal's rule adds the two bounds to $B_t(d)$. Lowering $d$ at fixed $b$ only weakens the condition $b\ge\lceil3(d+1)/2\rceil$, so the induction is consistent. Shifting (Lemma~\ref{lem:shift}) preserves all face numbers and does not increase the saving, so we may assume that $\cK$ is shifted. Then vertex $1$ lies in the most faces and is the natural vertex to delete.
+
+\subsection{When deletion fails, the complex lives on \texorpdfstring{$2d+1$}{2d+1} points}\label{ss:support}
+Suppose that deleting vertex $1$ does not lower the saving. Then some packing of $\cK-1$ saves $d$ parts. A part of size $a\ge2$ saves $a-1\ge a/2$, so this packing covers at most $2d$ points. If $\{1,2d+2\}$ were a face, shiftedness would make every pair $\{1,x\}$ with $x\le2d+2$ a face, and one of these $x$ is uncovered; adding $\{1,x\}$ would save $d+1$. Hence every face of size at least two lies in $[2d+1]$ (Lemma~\ref{lem:support}), the vertex set of the clique in Figure~\ref{fig:eg}(a). The second case of the induction is therefore the clique-like regime on $2d+1$ points. There the trivial bound $\binom{2d+1}t$ is too weak for $t\ge3$; for instance $\binom93=84>52=B_3(4)$ when $b=8$. We need to know which sets can be faces.
+
+\subsection{Which faces survive: residue classes}\label{ss:rows}
+Write a face of size $k+1$ as $\{a_1<\dots<a_k<m\}$. Faces with $m\le d+1$ are harmless, since there are only $\binom{d+1}{k+1}$ of them. Let $m=d+1+\ell$ with $\ell\ge1$. In a shifted complex every set dominated by a face is a face; here $X$ is dominated by $Y$ if the $q$-th largest element of $X$ is at most that of $Y$ for every $q$ (Lemma~\ref{lem:dom}). We try to build from such sets a packing that saves $d+1=m-\ell$ parts. Inside $[m]$ this means partitioning $[m]$ into only $\ell$ faces. To keep every part low in the domination order, the parts should be spread out as evenly as possible. The residue classes modulo $\ell$ do this: each is an arithmetic progression with difference $\ell$, and the class $R_0=\{m,m-\ell,m-2\ell,\dots\}$ of $m$ dominates all the others. So the face is excluded as soon as it dominates $R_0$; Figure~\ref{fig:rows} shows the case $d=4$, $m=8$. Comparing $(j+2)$-th largest elements turns this into the test of Lemma~\ref{lem:rows}: every face satisfies $a_{k-j}\le d-j\ell$ for some $j$. Remark~\ref{rem:walk} shows that the same test follows from Frankl's walk lemma, which confirms that the residue classes are the right choice.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/Figure_4.pdf}
+\caption{Forced packing for $d=4$ and the face $\{2,5,8\}$, so that $m=8$ and $\ell=m-d-1=3$. Arcs join the residue classes of $[8]$ modulo $3$. The class $R_0$ of $m$ is the face itself, and $R_1$ and $R_2$ are dominated by $R_0$, so all three are faces of a shifted complex. They save $5=d+1$ parts, so $\{2,5,8\}$ cannot be a face when $\sv(\cK)\le4$. The face $\{1,5,8\}$ does not dominate $R_0$ and is not excluded.}
+\label{fig:rows}
+\end{figure}
+
+\subsection{Counting the survivors is a ballot problem}\label{ss:ballot}
+Read $m-1,m-2,\dots,1$ in turn. Step up by $1$ at each number outside the face and down by $\ell-1$ at each $a_i$. After $(j+1)\ell$ steps the walk is at height at least $\ell$ precisely when at most $j$ of the $(j+1)\ell$ numbers read so far belong to the face, which is the test above. So a face survives if and only if its walk reaches height $\ell$ (Figure~\ref{fig:walks}). Group the walks by the time $(j+1)\ell$ at which they first reach height $\ell$. The cycle lemma counts the possible beginnings: there are $c_j(\ell)=\frac1{j+1}\binom{(j+1)\ell}{j}$ of them (Corollary~\ref{cor:ballot}); for $\ell=2$ these are the Catalan numbers. The remaining steps are arbitrary. Summing over $m$ gives Proposition~\ref{prop:count},
+\[
+f_{k+1}(\cK)\le\binom d{k+1}+(d+1)\binom dk+E_k(d).
+\]
+Since $B_{k+1}(d)=\binom d{k+1}+b\binom dk$, it remains to show $E_k(d)\le(b-d-1)\binom dk$. At the threshold $b-d-1=\lceil(d+1)/2\rceil$, and this is Lemma~\ref{lem:excess}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/Figure_5.pdf}
+\caption{The walks of Lemma~\ref{lem:walk} for $d=4$, $k=2$ and $A=\{2,5\}$. The numbers $m-1,\dots,1$ are read from left to right. Elements of $A$ (bold) give a step $1-\ell$ and the others a step $+1$. Vertical lines mark the test times $(j+1)\ell$. (a) For $m=7$ the walk first reaches height $\ell=2$ at time $4$, so $\{2,5,7\}$ passes the test with $j=1$. (b) For $m=8$ the walk never reaches height $3$, and $\{2,5,8\}$ is excluded, as in Figure~\ref{fig:rows}.}
+\label{fig:walks}
+\end{figure}
+
+\subsection{The pair layer is the bottleneck}\label{ss:bottleneck}
+For $k=1$ we have $c_1(\ell)=\ell$ and $E_1(d)=1+2+\dots+d=\frac{d+1}2\binom d1$. So the count reproduces the Erd\H{o}s--Gallai threshold exactly: on pairs the method loses nothing. For $k\ge2$ we compare each layer with the previous one. A walk counted by $E_k(d)$ whose first passage uses fewer than $k$ down-steps consists of a walk counted at layer $k-1$ followed by an arbitrary tail; by the hockey-stick identity these walks contribute $\sum_vE_{k-1}(v)$. The target satisfies the analogous identity $(d+1)\binom dk=\sum_{v=k-1}^{d-1}(v+1)\binom v{k-1}+\binom{d+1}{k+1}$. What is new at layer $k$ are the walks whose first passage uses all $k$ down-steps, counted by $\sum_\ell c_k(\ell)$, against the $\binom{d+1}{k+1}$ new terms of the target (Lemma~\ref{lem:rec}). Raney numbers grow more slowly than the binomial coefficients they are compared with, since $2c_k(m)\le\frac75\binom{km}k$ for $k\ge3$ (Lemma~\ref{lem:jumps}). Hence once the count stays below the target on the pair layer, it stays below on every layer, and the pair layer decides the threshold.
+
+Table~\ref{tab:d4} shows the case $d=4$ at the threshold $b=8$. The bound is far from the truth for $t\ge3$, for instance $50$ against $35$ for triples, but it only has to stay below the target. With $b=7$ the target for pairs drops to $B_2(4)=34<36$, and Theorem~\ref{thm:main}(ii) applies.
+
+\begin{table}[t]
+\centering
+\caption{The case $d=4$, $b=8$ (so $r=7$, $s=5$, $n=12$) at the threshold. The support-case bound is Proposition~\ref{prop:count} for $2\le t\le4$ and Lemma~\ref{lem:top} for $t=5$. The last row is the exact maximum of $f_t$ over complexes on $2d+1=9$ points with saving at most $4$ (\ref{app:checks}).}
+\label{tab:d4}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & $t=2$ & $t=3$ & $t=4$ & $t=5$\\
+\midrule
+target $B_t(4)$ & $38$ & $52$ & $33$ & $8$\\
+support-case bound & $36$ & $50$ & $29$ & $6$\\
+exact maximum on $9$ points & $36$ & $35$ & $21$ & $6$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Complexes and packings}
+A \emph{complex} on $[n]$ is a family $\cK\subseteq2^{[n]}$ closed under taking subsets and containing $\emptyset$ and every singleton. Its members are \emph{faces}, and $f_t(\cK)=|\cK\cap\binom{[n]}{t}|$. A \emph{packing} is a set $\cP$ of pairwise disjoint non-empty faces, with \emph{saving} $\sigma(\cP)=\sum_{A\in\cP}(|A|-1)$. Let
+\[
+\sv(\cK)=\max\{\sigma(\cP):\ \cP \text{ a packing of } \cK\}\qquad(\text{the empty packing gives } \sv(\cK)\ge0).
+\]
+
+\begin{lemma}\label{lem:cover}
+The least number of faces of a complex $\cK$ on $[n]$ whose union is $[n]$ equals $n-\sv(\cK)$.
+\end{lemma}
+
+\begin{proof}
+A packing of saving $\sigma$ together with the singletons of the uncovered points is a partition of $[n]$ into $n-\sigma$ faces. Conversely, given a cover by $q$ faces, assign each point to one covering face containing it. Since $\cK$ is closed under subsets, this gives a partition into at most $q$ faces, and its parts of size at least two form a packing of saving at least $n-q$.
+\end{proof}
+
+\begin{lemma}[Dictionary]\label{lem:dict}
+Let $\cF\subseteq2^{[n]}$ be closed upwards and non-trivial, and let $\cK=\{[n]\setminus F: F\in\cF\}$. Then $\cK$ is a complex, $f_t(\cK)=|\cF^{(n-t)}|$ for all $t$, and $\cF$ is $r$-wise intersecting if and only if $\sv(\cK)\le n-r-1$.
+\end{lemma}
+
+\begin{proof}
+Upward closure of $\cF$ is downward closure of $\cK$. Non-triviality says that each point is omitted by some member, that is, every singleton lies in $\cK$. Members $F_1,\dots,F_r$ have empty intersection exactly when their complements cover $[n]$. Hence $\cF$ is $r$-wise intersecting if and only if $[n]$ is not the union of $r$ faces (repetitions allowed). By Lemma~\ref{lem:cover} this is equivalent to $n-\sv(\cK)\ge r+1$.
+\end{proof}
+
+The upward closure of a non-trivial $r$-wise intersecting family is again non-trivial and $r$-wise intersecting, and its layers contain those of the original family. Put
+\[
+d=s-1,\qquad b=r+1,\qquad n=b+d,\qquad B_t(d)=\binom dt+b\binom d{t-1}.
+\]
+For a $d$-set $D\subseteq[n]$, the complex of $\BD_r$ with $B=[n]\setminus D$ is
+\[
+\cK_D=\{T\subseteq[n]:\ |T\setminus D|\le1\},\qquad f_t(\cK_D)=B_t(d).
+\]
+Theorem~\ref{thm:main}(i) is therefore the case $b=r+1\ge3$ of the following statement.
+
+\begin{theorem}\label{thm:complex}
+Let $d\ge0$, $b\ge\lceil3(d+1)/2\rceil$ and $n=b+d$. Every complex $\cK$ on $[n]$ with $\sv(\cK)\le d$ satisfies $f_t(\cK)\le B_t(d)$ for all $t\ge0$.
+\end{theorem}
+
+Note that $\sv(\cK)\le d$ implies that $\cK$ has no face of size $d+2$ or more.
+
+\subsection{Shifting}
+For $1\le i<j\le n$ and $A\subseteq[n]$ put $A_{ij}=(A\setminus\{j\})\cup\{i\}$. For a complex $\cK$ let $S_{ij}(A)=A_{ij}$ if $j\in A$, $i\notin A$ and $A_{ij}\notin\cK$, and $S_{ij}(A)=A$ otherwise. Let $S_{ij}(\cK)=\{S_{ij}(A):A\in\cK\}$.
+
+\begin{lemma}\label{lem:shift}
+$S_{ij}(\cK)$ is a complex, $f_t(S_{ij}(\cK))=f_t(\cK)$ for all $t$, and $\sv(S_{ij}(\cK))\le\sv(\cK)$.
+\end{lemma}
+
+\begin{proof}
+The map $S_{ij}$ is injective on $\cK$: the image of a moved set is not in $\cK$, an unmoved set is its own image, and a moved set is recovered from its image. Hence the layers are preserved. Singletons stay in $S_{ij}(\cK)$, because $\{j\}$ is not moved: $\{i\}\in\cK$.
+
+Let $G\in S_{ij}(\cK)$ and $x\in G$. We show $G\setminus\{x\}\in S_{ij}(\cK)$.
+
+Suppose first that $G\in\cK$ is unmoved. Then $G\setminus\{x\}\in\cK$, and it suffices to show that it is not moved. If it were, then $j\in G\setminus\{x\}$, $i\notin G\setminus\{x\}$ and $(G\setminus\{x\})_{ij}\notin\cK$. If $i\in G$ then $x=i$ and $(G\setminus\{i\})_{ij}=G\setminus\{j\}\in\cK$. If $i\notin G$ then $G_{ij}\in\cK$, since $G$ is unmoved, so $(G\setminus\{x\})_{ij}=G_{ij}\setminus\{x\}\in\cK$. Both cases are contradictions.
+
+Suppose next that $G=A_{ij}$ for a moved $A\in\cK$. If $x=i$, then $G\setminus\{i\}=A\setminus\{j\}\in\cK$ does not contain $j$, so it is unmoved. If $x\ne i$, then $A\setminus\{x\}\in\cK$ contains $j$ and not $i$. Either it is moved, to $(A\setminus\{x\})_{ij}=G\setminus\{x\}$, or $G\setminus\{x\}\in\cK$. In the latter case $G\setminus\{x\}$ contains $i$, so it is unmoved. In all cases $G\setminus\{x\}\in S_{ij}(\cK)$.
+
+For the saving, let $\cP$ be a packing of $S_{ij}(\cK)$. If $\cP\subseteq\cK$ there is nothing to prove. Every face of $S_{ij}(\cK)$ not in $\cK$ contains $i$, so exactly one part of $\cP$, say $A'=A_{ij}$, is not in $\cK$. Then $A\in\cK$ and $j\notin A'$. If no other part contains $j$, replace $A'$ by $A$. If another part $C$ contains $j$, then $C\in\cK$ is unmoved and $i\notin C$, so $C_{ij}\in\cK$; replace $A'$ and $C$ by $A$ and $C_{ij}$. The result is a packing of $\cK$ with the same part sizes.
+\end{proof}
+
+Every application of an $S_{ij}$ that changes $\cK$ decreases $\sum_{A\in\cK}\sum_{a\in A}a$. So by Lemma~\ref{lem:shift} every complex can be transformed into a complex $\cK^*$ with the same face numbers, $\sv(\cK^*)\le\sv(\cK)$, and $S_{ij}(\cK^*)=\cK^*$ for all $i<j$. Such a complex is called \emph{shifted}. In a shifted complex, if $G$ is a face, $j\in G$, $i<j$ and $i\notin G$, then $G_{ij}$ is a face (otherwise $G$ would move).
+
+For sets $X,Y\subseteq[n]$ we say that $X$ is \emph{dominated} by $Y$ if $|X|\le|Y|$ and, for every $q\le|X|$, the $q$-th largest element of $X$ is at most the $q$-th largest element of $Y$.
+
+\begin{lemma}\label{lem:dom}
+If $\cK$ is shifted, $Y\in\cK$ and $X$ is dominated by $Y$, then $X\in\cK$.
+\end{lemma}
+
+\begin{proof}
+Let $C=\{c_1<\dots<c_g\}$ be the $g=|X|$ largest elements of $Y$. Then $C\in\cK$, and $X=\{x_1<\dots<x_g\}$ satisfies $x_q\le c_q$. Put $x_0=0$. Replace $c_1$ by $x_1$, then $c_2$ by $x_2$, and so on. Before the $q$-th step the current set is $\{x_1,\dots,x_{q-1},c_q,\dots,c_g\}$. If $x_q<c_q$, then $x_q$ is not in it, because $x_{q-1}<x_q<c_q$, and replacing $c_q$ by the smaller element $x_q$ keeps the set in $\cK$.
+\end{proof}
+
+\subsection{The cycle lemma}
+We use the cycle lemma of Dvoretzky and Motzkin~\cite{DM47} in its general form (see Raney~\cite{Ra60}, Dershowitz and Zaks~\cite{DZ90} and~\cite[\S7.5]{GKP}).
+
+\begin{lemma}[Cycle lemma]\label{lem:cycle}
+Let $x_1,\dots,x_L$ be integers with $x_i\le1$ and $\sum x_i=\ell\ge1$. Exactly $\ell$ of the $L$ cyclic shifts $(x_{i+1},\dots,x_L,x_1,\dots,x_i)$, $0\le i<L$, have all partial sums positive. Shifts are counted by index, even for periodic words.
+\end{lemma}
+
+For $j\ge0$ and $\ell\ge1$ let $N_j(\ell)$ be the number of words $w\in\{+1,\,1-\ell\}^{(j+1)\ell}$ with exactly $j$ letters equal to $1-\ell$ whose partial sums satisfy $S_q<\ell$ for $q<(j+1)\ell$ and $S_{(j+1)\ell}=\ell$.
+
+\begin{corollary}\label{cor:ballot}
+$N_j(\ell)=c_j(\ell):=\dfrac{1}{j+1}\dbinom{(j+1)\ell}{j}$.
+\end{corollary}
+
+\begin{proof}
+Let $L=(j+1)\ell$. Every word with $j$ letters $1-\ell$ and $L-j$ letters $+1$ has sum $\ell$. Reversal maps the words counted by $N_j(\ell)$ bijectively onto the words of this type whose partial sums are all positive, since the reversed partial sums are $\ell-S_{L-q}$. Count the pairs (word, shift index) for which the shifted word has positive partial sums. By Lemma~\ref{lem:cycle} there are $\ell\binom Lj$ such pairs. Each word with positive partial sums arises from exactly $L$ pairs. Hence $N_j(\ell)=\ell\binom Lj/L$.
+\end{proof}
+
+In the usual notation for Raney numbers, $c_j(\ell)=R_{\ell,\ell}(j)$.
+
+\section{Reduction to \texorpdfstring{$2d+1$}{2d+1} points}\label{sec:reduction}
+
+For a complex $\cK$ and a vertex $v$ let $\cK-v=\{A\in\cK:v\notin A\}$ and $\mathrm{lk}\,v=\{A\setminus\{v\}:v\in A\in\cK\}$. Use $f_t$ to count $t$-sets in any family, including a link. For $t\ge1$ we have $\mathrm{lk}\,v\subseteq\cK-v$, so
+\begin{equation}\label{eq:del}
+f_t(\cK)=f_t(\cK-v)+f_{t-1}(\mathrm{lk}\,v)\le f_t(\cK-v)+f_{t-1}(\cK-v).
+\end{equation}
+If deleting a vertex lowers the saving, \eqref{eq:del} and Pascal's rule give the induction step (Section~\ref{ss:pascal}). The next lemma describes what happens otherwise (Section~\ref{ss:support}).
+
+\begin{lemma}[Support]\label{lem:support}
+Let $\cK$ be a shifted complex on $[n]$ with $\sv(\cK)\le d$ and $\sv(\cK-1)\ge d$. Then every face of size at least two is contained in $[2d+1]$.
+\end{lemma}
+
+\begin{proof}
+We may assume $n\ge2d+2$. Take a packing $\cP$ of $\cK-1$ with saving $d$, and discard its singletons. A part of size $a\ge2$ saves $a-1\ge a/2$, so $\cP$ covers at most $2d$ points, all different from $1$. Suppose $\{1,2d+2\}\in\cK$. By shiftedness $\{1,x\}\in\cK$ for $2\le x\le 2d+2$. One of these $2d+1$ points $x$ is not covered by $\cP$, and adding $\{1,x\}$ to $\cP$ gives saving $d+1$, a contradiction. If a face of size at least two contained a point $y\ge2d+2$, it would contain a pair $\{x,y\}$, and $\{1,2d+2\}$ would be dominated by $\{x,y\}$, so $\{1,2d+2\}\in\cK$ by Lemma~\ref{lem:dom}.
+\end{proof}
+
+\begin{lemma}[Top layer]\label{lem:top}
+Let $\cK$ be a complex on $[n]$ with $\sv(\cK)\le d$, where $d\ge1$. Then $f_{d+1}(\cK)\le\max\{n-d,\,d+2\}$. If all faces of size at least two lie in a set $W$ with $|W|\le2d+1$, then $f_{d+1}(\cK)\le d+2$. If $f_{d+1}(\cK)=n-d>d+2$, then $\cK\supseteq\cK_C$ for some $d$-set $C$.
+\end{lemma}
+
+\begin{proof}
+Let $F\neq F'$ be faces of size $d+1$. The packing $\{F,F'\setminus F\}$ saves $d+|F'\setminus F|-1\le d$, so $|F\cap F'|=d$. A family of $(d+1)$-sets that pairwise meet in exactly $d$ elements either has a common $d$-subset or is contained in a $(d+2)$-set. Indeed, let $F_1=C\cup\{x\}$ and $F_2=C\cup\{y\}$ with $|C|=d$. If $F_3$ misses some $c\in C$, then $F_3\supseteq F_1\setminus\{c\}$ and $F_3\supseteq F_2\setminus\{c\}$, so $F_3=(C\setminus\{c\})\cup\{x,y\}\subseteq F_1\cup F_2$. The same argument applies to every member missing a point of $C$. Any further member $C\cup\{z\}$ meets this $F_3$ in $d$ elements only if $z\in\{x,y\}$.
+
+In the first case there are at most $n-d$ members, and at most $|W|-d\le d+1$ inside $W$. In the second case there are at most $d+2$. If $f_{d+1}(\cK)=n-d>d+2$, the faces of size $d+1$ are exactly the sets $C\cup\{z\}$, $z\notin C$, and their subsets are the faces of $\cK_C$.
+\end{proof}
+
+\section{Counting in the support case}\label{sec:count}
+
+Throughout this section $\cK$ is a shifted complex with $\sv(\cK)\le d$ all of whose faces of size at least two lie in $[2d+1]$. Fix $1\le k\le d-1$. Write a face of size $k+1$ as $\{a_1<\dots<a_k<m\}$ and put $a_0=0$. Section~\ref{ss:rows} explains where the residue classes in the next lemma come from, and Section~\ref{ss:ballot} explains the count that follows.
+
+\begin{lemma}[Forced packing]\label{lem:rows}
+Let $\{a_1<\dots<a_k<m\}\in\cK$ with $m=d+1+\ell$, $\ell\ge1$. Then $a_{k-j}\le d-j\ell$ for some $0\le j\le k$.
+\end{lemma}
+
+\begin{proof}
+Suppose $a_{k-j}\ge d-j\ell+1=m-(j+1)\ell$ for every $0\le j\le k$. For $0\le i<\ell$ let $R_i=\{x\in[m]: x\equiv m-i \pmod \ell\}$. These $\ell$ sets partition $[m]$. They are non-empty because $m\ge\ell$, so their total saving is $m-\ell=d+1$. In decreasing order $R_0$ consists of $m,\,m-\ell,\,m-2\ell,\dots$. The inequality for $j=k$ reads $m-(k+1)\ell\le0$, so $|R_0|\le k+1$. The inequality for $j<k$ says that the $(j+2)$-th largest element of $R_0$, if it exists, is at most the $(j+2)$-th largest element $a_{k-j}$ of the face. Hence $R_0$ is dominated by the face, and $R_0\in\cK$ by Lemma~\ref{lem:dom}. Each $R_i$ with $i\ge1$ has at most $|R_0|$ elements, and its $q$-th largest element $m-i-(q-1)\ell$ is smaller than that of $R_0$. So $R_i$ is dominated by $R_0$ and $R_i\in\cK$. Thus $\{R_0,\dots,R_{\ell-1}\}$ is a packing of saving $d+1$, a contradiction.
+\end{proof}
+
+\begin{remark}\label{rem:walk}
+For $\ell\ge2$, the restriction $\cK|_{[m]}$ has saving at most $d$, so at least $m-d=\ell+1$ faces are needed to cover $[m]$. Take complements in $[m]$ of its $(k+1)$-faces and reverse the order of $[m]$. The resulting uniform family is shifted and $\ell$-wise intersecting. Apply Frankl's walk lemma~\cite[Corollary~2.3]{FW25} with intersection parameter one. For a face containing $m$, the reversed complement misses $1$, so the index $i$ in that corollary is positive. At the first hit we have $i=j+1$, so exactly $j$ of the last $(j+1)\ell$ elements below $m$ belong to the face. Thus $j\le k$ and $a_{k-j}\le d-j\ell$. If $\ell=1$, take $j=k$ directly. The first-passage decomposition below also occurs in the proof of~\cite[Proposition~4.3(iii)]{FW25}.
+\end{remark}
+
+For example, let $d=4$, $k=2$ and $m=7$. The row $\{1,3,5,7\}$ has four elements, so it cannot be forced by a triple. The test accepts every triple ending at $7$ by taking $j=2$. At $m=8$, $\{2,5,8\}$ forces the rows $\{2,5,8\}$, $\{1,4,7\}$ and $\{3,6\}$, saving $5$. Hence it is excluded. Figures~\ref{fig:rows} and~\ref{fig:walks} illustrate this example.
+
+\begin{lemma}[First passage]\label{lem:walk}
+Let $1\le\ell\le d$ and $m=d+1+\ell$. The number of $k$-sets $A=\{a_1<\dots<a_k\}\subseteq[m-1]$ satisfying the conclusion of Lemma~\ref{lem:rows} equals
+\[
+\sum_{\substack{0\le j\le k\\ j\ell\le d}} c_j(\ell)\binom{d-j\ell}{k-j}.
+\]
+\end{lemma}
+
+\begin{proof}
+For $0\le j\le k$ the condition $a_{k-j}\le d-j\ell$ holds if and only if $j\ell\le d$ and at most $j$ elements of $A$ lie in the interval $I_j=[d-j\ell+1,\,m-1]$. For $j<k$, $a_{k-j}$ is the $(j+1)$-th largest element of $A$. For $j=k$ the condition is $0\le d-k\ell$. When $j\ell\le d$, the interval $I_j$ consists of the $(j+1)\ell$ largest elements of $[m-1]$.
+
+Read $m-1,m-2,\dots,1$ in this order and write the letter $1-\ell$ for elements of $A$ and $+1$ otherwise. This gives a word of length $m-1=d+\ell$ with $k$ letters $1-\ell$. After $(j+1)\ell$ letters, of which $u$ belong to $A$, the partial sum is $(j+1-u)\ell$, which is at least $\ell$ if and only if $u\le j$. Hence $A$ satisfies the conclusion of Lemma~\ref{lem:rows} if and only if the walk reaches height $\ell$ within $d+\ell$ steps. Since upward steps equal $+1$, the first such time $\tau$ has $S_\tau=\ell$, and then $\tau=(j+1)\ell$, where $j$ is the number of letters $1-\ell$ among the first $\tau$. In particular $j\le k$ and $j\ell\le d$. Grouping by $j$, the prefix of length $(j+1)\ell$ is one of the $N_j(\ell)=c_j(\ell)$ first-passage words (Corollary~\ref{cor:ballot}). The remaining $d-j\ell$ letters contain $k-j$ letters $1-\ell$ in arbitrary positions.
+\end{proof}
+
+\begin{proposition}[Counting]\label{prop:count}
+Under the assumptions of this section,
+\[
+f_{k+1}(\cK)\ \le\ \binom d{k+1}+(d+1)\binom dk+E_k(d),\qquad E_k(d)=\sum_{j=1}^{k}\ \sum_{\ell=1}^{\lfloor d/j\rfloor}c_j(\ell)\binom{d-j\ell}{k-j}.
+\]
+\end{proposition}
+
+\begin{proof}
+Faces with largest element at most $d+1$ number at most $\binom{d+1}{k+1}=\binom d{k+1}+\binom dk$. A face with largest element $m=d+1+\ell$, where $1\le\ell\le d$ since $m\le2d+1$, satisfies the conclusion of Lemma~\ref{lem:rows}. Lemma~\ref{lem:walk} counts such sets. Since $c_0(\ell)=1$, the terms with $j=0$ contribute $d\binom dk$ in total, and the remaining terms give $E_k(d)$.
+\end{proof}
+
+\section{Bounding the excess}\label{sec:excess}
+
+Extend the formula for $E_k(d)$ in Proposition~\ref{prop:count} to $d=k$. For $d\ge k\ge1$ put $D_k(d)=2E_k(d)-(d+1)\binom dk$. Recall that $(d+1)\binom dk=(k+1)\binom{d+1}{k+1}$. The recursion in Lemma~\ref{lem:rec} separates the walks whose first hit uses all $k$ marked steps. All remaining terms come from the preceding layer.
+
+\begin{lemma}[Excess bound]\label{lem:excess}
+For $1\le k\le d-1$ we have $D_k(d)\le0$ if $d$ is odd and $D_k(d)\le\binom dk$ if $d$ is even. Equivalently, $E_k(d)\le\lceil(d+1)/2\rceil\binom dk$. This last inequality is strict when $k\ge2$.
+\end{lemma}
+
+The equivalence holds because $2\lceil(d+1)/2\rceil$ equals $d+1$ for odd $d$ and $d+2$ for even $d$. The proof occupies the rest of this section; Section~\ref{ss:bottleneck} explains the idea.
+
+\subsection{The first two layers and the diagonal}
+Since $c_1(\ell)=\ell$, we get $E_1(d)=\sum_{\ell=1}^d\ell=\binom{d+1}2$ and $D_1(d)=0$.
+
+Since $c_2(\ell)=\ell(3\ell-1)/2$ and $\sum_{\ell=1}^d\ell(d-\ell)=\binom{d+1}3$, with $u=\lfloor d/2\rfloor$ we get
+\[
+D_2(d)=-\binom{d+1}{3}+\sum_{\ell=1}^{u}\ell(3\ell-1)=-\binom{d+1}{3}+u^2(u+1).
+\]
+Hence
+\begin{equation}\label{eq:D2}
+D_2(2u)=\frac{u(3u+1-u^2)}{3},\qquad D_2(2u+1)=-\frac{u(u+1)(u+2)}{3}.
+\end{equation}
+For odd $d\ge3$ this is negative. For even $d=2u\ge4$ we have $D_2(d)< u(2u-1)=\binom d2$, because $3u+1-u^2<6u-3$. The values $D_2(2),D_2(3),\dots,D_2(8)$ are $1,-2,2,-8,1,-20,-4$, and $D_2(v)<0$ for $v\ge7$. Hence
+\begin{equation}\label{eq:partial}
+\sum_{v=2}^{w}D_2(v)\le1\qquad\text{for all } w\ge2.
+\end{equation}
+On the diagonal, $\binom{k-j\ell}{k-j}\neq0$ forces $\ell=1$, and $c_j(1)=1$. So $E_k(k)=k$ and $D_k(k)=k-1$.
+
+\subsection{A recursion across layers}
+\begin{lemma}[Recursion across layers]\label{lem:rec}
+For $k\ge2$ and $d\ge k$,
+\[
+D_k(d)=\sum_{v=k-1}^{d-1}D_{k-1}(v)+2\sum_{\ell=1}^{\lfloor d/k\rfloor}c_k(\ell)-\binom{d+1}{k+1}.
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $1\le j\le k-1$ and $\ell\ge1$ with $j\ell\le d-1$. By the hockey-stick identity,
+\[
+\sum_{v=\max\{k-1,\,j\ell\}}^{d-1}\binom{v-j\ell}{k-1-j}=\binom{d-j\ell}{k-j}.
+\]
+Terms with $v<k-1$ vanish, since then $v-j\ell<k-1-j$. The term $(j,\ell)$ occurs in $E_{k-1}(v)$ exactly when $j\ell\le v$. Terms with $j\ell=d$ contribute $\binom0{k-j}=0$ to $E_k(d)$. Therefore $\sum_{v=k-1}^{d-1}E_{k-1}(v)$ is the part of $E_k(d)$ with $j\le k-1$. The part with $j=k$ is $\sum_{\ell\le d/k}c_k(\ell)$. Finally, $\sum_{v=k-1}^{d-1}(v+1)\binom v{k-1}=k\sum_{v=k-1}^{d-1}\binom{v+1}k=k\binom{d+1}{k+1}$.
+\end{proof}
+
+\subsection{Layers \texorpdfstring{$k\ge3$}{k at least 3}}
+\begin{lemma}[Jumps]\label{lem:jumps}
+For $k\ge3$ and $d\ge k+1$,
+\[
+k-2+2\sum_{\ell=1}^{\lfloor d/k\rfloor}c_k(\ell)\ <\ \binom{d+1}{k+1}.
+\]
+\end{lemma}
+
+\begin{proof}
+Denote the two sides by $\Phi(d)$ and $\Psi(d)$. For $k+1\le d\le2k-1$, $\Phi(d)=k-2+2c_k(1)=k<k+2=\Psi(k+1)\le\Psi(d)$.
+
+Let $m\ge2$ and suppose the claim holds for $d<km$. The function $\Phi$ is constant on $[km,km+k-1]$ and $\Phi(km)=\Phi(km-2)+2c_k(m)$, because $k(m-1)\le km-2$. Since $\Psi(km)-\Psi(km-2)=\binom{km}{k}+\binom{km-1}k=(2-\tfrac1m)\binom{km}k$, it suffices to show $2c_k(m)<\frac32\binom{km}k$. Now
+\[
+\frac{2c_k(m)}{\binom{km}k}=\frac2{k+1}\prod_{i=0}^{k-1}\frac{(k+1)m-i}{km-i}=\frac2{k+1}\prod_{i=0}^{k-1}\Bigl(1+\frac{1}{k-i/m}\Bigr).
+\]
+Each factor is non-increasing in $m$. At $m=2$ the product telescopes to $\frac{(2k+2)(2k+1)}{(k+2)(k+1)}$, so the ratio is at most $\frac{4(2k+1)}{(k+1)(k+2)}\le\frac75<\frac32$ for $k\ge3$. Since $km-2\ge k+1$, the induction hypothesis applies at $km-2$, and for every $d\in[km,km+k-1]$ we get $\Phi(d)=\Phi(km-2)+2c_k(m)<\Psi(km-2)+\Psi(km)-\Psi(km-2)\le\Psi(d)$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:excess}]
+The cases $k=1,2$ were treated above. We prove $D_k(d)<0$ for $k\ge3$ and $d\ge k+1$ by induction on $k$. By Lemma~\ref{lem:rec} and Lemma~\ref{lem:jumps} it suffices to show $\sum_{v=k-1}^{d-1}D_{k-1}(v)\le k-2$. For $k=3$ this is~\eqref{eq:partial}. For $k\ge4$ the first term is $D_{k-1}(k-1)=k-2$, and the others are non-positive by induction.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:complex}]
+We use induction on $d$ with $b$ fixed. For $d=0$ the complex has no face of size two, so $f_0=1=B_0(0)$ and $f_1=n=b=B_1(0)$.
+
+Let $d\ge1$. By Lemma~\ref{lem:shift} we may assume that $\cK$ is shifted. Suppose first that $\sv(\cK-1)\le d-1$. Then $\cK-1$, relabelled, is a complex on $n-1=b+(d-1)$ points with saving at most $d-1$. Since $b\ge\lceil3(d+1)/2\rceil\ge\lceil3d/2\rceil$, the induction hypothesis gives $f_t(\cK-1)\le B_t(d-1)$ for all $t$. By~\eqref{eq:del} and Pascal's rule, for $t\ge1$,
+\[
+f_t(\cK)\le B_t(d-1)+B_{t-1}(d-1)=B_t(d).
+\]
+Otherwise $\sv(\cK-1)=d$, and Lemma~\ref{lem:support} puts all faces of size at least two inside $[2d+1]$. We have $f_0=1$ and $f_1=n=B_1(d)$. For $2\le t\le d$, Proposition~\ref{prop:count} with $k=t-1$ and Lemma~\ref{lem:excess} give
+\[
+f_t(\cK)\le\binom dt+\Bigl(d+1+\Bigl\lceil\tfrac{d+1}2\Bigr\rceil\Bigr)\binom d{t-1}\le B_t(d),
+\]
+since $b\ge\lceil3(d+1)/2\rceil=d+1+\lceil(d+1)/2\rceil$. For $t=d+1$, Lemma~\ref{lem:top} gives $f_{d+1}(\cK)\le d+2\le b=B_{d+1}(d)$. There are no larger faces.
+\end{proof}
+
+\begin{proposition}[Necessity]\label{prop:necessity}
+Let $d\ge1$, $2\le b<\lceil3(d+1)/2\rceil$ and $n=b+d$. Put $w=\min\{n,2d+1\}$, and let $\cK_w$ consist of $\emptyset$, all singletons and all pairs inside $[w]$. Then $\sv(\cK_w)\le d$ and $f_2(\cK_w)>B_2(d)$.
+\end{proposition}
+
+\begin{proof}
+After singletons are discarded, a packing of $\cK_w$ consists of disjoint pairs in $[w]$, so $\sv(\cK_w)=\lfloor w/2\rfloor\le d$. If $w=n<2d+1$, then $\binom n2-B_2(d)=\binom b2>0$. If $w=2d+1$, then $\binom{2d+1}2-\binom d2-bd=d\bigl(\tfrac{3(d+1)}2-b\bigr)>0$, because $b<3(d+1)/2$ for the integer $b$.
+\end{proof}
+
+The pair bound may fail even when every higher bound holds. For $d=3$ and $b=5$, Lemma~\ref{lem:top} gives $f_4\le5$. Two disjoint triples would save $4$, so the triples are intersecting. If they have no common point, Hilton--Milner~\cite{HM67} gives $f_3\le\binom72-\binom42+1=16$. If they share $x$, their link graph on the other seven vertices has matching number at most two. Indeed, three disjoint link edges would give a packing of one triple and two pairs. Thus $f_3\le11$ by Erd\H{o}s--Gallai~\cite{EG59}. Here $B_3(3)=16$ and $B_4(3)=5$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+(i) Replace $\cF$ by its upward closure and apply Lemma~\ref{lem:dict} and Theorem~\ref{thm:complex} with $d=s-1$ and $b=r+1$. The condition $r\ge\lceil3s/2\rceil-1$ is $b\ge\lceil3(d+1)/2\rceil$. Summing~\eqref{eq:layer} against $p^{n-t}q^t$ gives $\mu_p(\cF)\le\mu_p(\BD_r)$, which is~\eqref{eq:muBD}.
+
+(ii) Here $s\ge2$. Let $\cF=\{F:[n]\setminus F\in\cK_w\}$ with $\cK_w$ from Proposition~\ref{prop:necessity}. It is non-trivial and $r$-wise intersecting by Lemma~\ref{lem:dict}. For $0<p<1$ put $x=q/p$. Then
+\[
+p^{-n}\bigl(\mu_p(\cF)-\mu_p(\BD_r)\bigr)=\sum_{t\ge0}\bigl(f_t(\cK_w)-B_t(d)\bigr)x^t=\bigl(f_2(\cK_w)-B_2(d)\bigr)x^2+O(x^3),
+\]
+since the terms with $t=0,1$ vanish. This is positive for small $x>0$, that is, for $p$ close to $1$.
+\end{proof}
+
+\section{Equality and proofs of the corollaries}\label{sec:cor}
+
+\begin{proof}[Proof of Corollary~\ref{cor:unique}]
+Every individual set has positive measure when $0<p<1$. Thus equality forces $\cF$ to be closed upwards, and equality holds in every layer by Theorem~\ref{thm:main}. In particular, $|\cF|=|\BD_r|$, so the equality statement in the Brace--Daykin theorem~\cite[Theorem, part~(ii)]{BD71} applies. For a direct proof, suppose $d=s-1\ge1$. Then $b=r+1>d+2$ under the hypotheses, and $f_{d+1}(\cK)=b$. Lemma~\ref{lem:top} gives $\cK\supseteq\cK_C$ for some $d$-set $C$. Both complexes have the same face numbers, so $\cK=\cK_C$. If $d=0$, the only faces are the empty set and the singletons.
+\end{proof}
+
+\begin{remark}\label{rem:r2}
+For $r=2$ the threshold allows $s\le2$, and for $(r,s)=(2,2)$ uniqueness fails. On $[4]$ the family $\{F:|F|\ge3\}\cup\{\{1,4\},\{2,4\},\{3,4\}\}$ is non-trivial and intersecting and has the same layer sizes as $\BD_2$. Its members of size two form a star, while those of $\BD_2$ form a triangle. This is the tie $\binom{2d+1}2=B_2(d)$ of Remark~\ref{rem:EG} at $d=1$, $b=3$.
+\end{remark}
+
+\begin{proof}[Proof of Corollary~\ref{cor:exch}]
+Since $\pi$ is invariant, $\pi(\{F\})=w_{|F|}$ depends only on $|F|$, and $w_k\ge0$. Hence $\pi(\cF)=\sum_kw_k|\cF^{(k)}|\le\sum_kw_k|\BD_r^{(k)}|=\pi(\BD_r)$ by~\eqref{eq:layer}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hyper}]
+Let $\cK$ be the complex of independent sets of $H$. It contains all singletons because the edges have size at least two. A proper colouring is a partition into faces, so $\chi(H)=n-\sv(\cK)$ by Lemma~\ref{lem:cover}, and $\chi(H)\ge k$ means $\sv(\cK)\le n-k$. Apply Theorem~\ref{thm:complex} with $d=n-k$ and $b=k$. The condition $k\ge\lceil3(n-k+1)/2\rceil$ is equivalent to $3n\le5k-3$. The disjoint union of $K_k$ and $n-k$ isolated vertices has the asserted counts, since an independent set uses at most one clique vertex.
+
+Conversely, every complex containing all singletons is the independence complex of the hypergraph of its minimal non-faces. If $3n>5k-3$, then $k<\lceil3(d+1)/2\rceil$ with $d=n-k\ge1$. The complex $\cK_w$ of Proposition~\ref{prop:necessity} has $\sv\le d$, hence $\chi\ge k$, and it has more independent pairs than the bound.
+\end{proof}
+
+To determine equality in the uniform problem we need information from a single layer. Write $G(\cK)$ for the graph whose edges are the two-element faces of $\cK$. Its matching number is at most $\sv(\cK)$.
+
+\begin{proposition}[Equality in one layer]\label{prop:single}
+Assume the hypotheses of Theorem~\ref{thm:complex} with $d\ge1$. If $2\le t\le d+1$ and $f_t(\cK)=B_t(d)$, then one of the following holds.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For some $d$-set $C$, the edges of $G(\cK)$ are exactly the pairs meeting $C$. In this case $\cK\subseteq\cK_C$ and the two complexes have the same $t$-faces.
+\item $t=2$, $2b=3(d+1)$, and $G(\cK)$ is a clique on $2d+1$ vertices together with isolated vertices.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+First assume that $\cK$ is shifted. We use induction on $d$ at fixed $b$. In the support case $\sv(\cK-1)=d$, Lemma~\ref{lem:support} confines all edges to $[2d+1]$. For $t=2$ we have
+\[
+ f_2(\cK)\le\binom{2d+1}2\le B_2(d),
+\]
+so equality forces (ii). For $3\le t\le d$, the bound obtained from Proposition~\ref{prop:count} is strict by Lemma~\ref{lem:excess} with $k=t-1\ge2$. If $t=d+1\ge3$, Lemma~\ref{lem:top} gives $f_t(\cK)\le d+2<b$.
+
+Suppose next that $\sv(\cK-1)\le d-1$. For $d=1$ every edge contains $1$, and equality means that all such edges occur. For $d\ge2$ and $t=d+1$, we have $b>d+2$. By Lemma~\ref{lem:top} all sets $C\cup\{z\}$ with $z\notin C$ occur for some $d$-set $C$. A pair outside $C$ would be disjoint from one of these faces, giving saving $d+1$. Thus (i) holds.
+
+For $2\le t\le d$, equality in the deletion bound~\eqref{eq:del} and Pascal's identity forces $f_t(\cK-1)=B_t(d-1)$. Since $2b>3d$, case (ii) is excluded for $\cK-1$. By induction its edges are all pairs meeting a fixed $(d-1)$-set $C'$. Every remaining vertex therefore has a neighbour in $G(\cK-1)$. Shifting that neighbour to $1$ shows that $1$ is adjacent to every other vertex. This gives (i) with $C=C'\cup\{1\}$.
+
+We now undo the shifts. At each step the graph before shifting has matching number at most $d$ by Lemma~\ref{lem:shift} and the original saving bound. Suppose a shift from $j$ to $i$ produces a graph of type (i) or (ii). It preserves the edge $ij$ if present and the number of neighbours in $\{i,j\}$ of every other vertex. Only vertices adjacent to $i$ alone after the shift allow a choice in the inverse step. If $i,j$ belong to the same part, there are no such choices. Otherwise $i$ must lie in the clique part.
+
+In (i) the $b-1$ vertices outside $C\cup\{j\}$ were each adjacent to exactly one of $i,j$. If both choices occur, match $i$ and $j$ to two distinct such vertices and match $C\setminus\{i\}$ to unused vertices of that same outside set. This gives $d+1$ disjoint edges since $b-3\ge d-1$. In (ii) the $2d$ other clique vertices were each adjacent to exactly one of $i,j$. If both choices occur, match $i,j$ to two of them and pair the remaining $2d-2$ clique vertices. Again we obtain $d+1$ edges. Thus in either case the graph before the shift agrees with the graph after it up to swapping $i,j$.
+
+Finally, in (i) every face contains at most one vertex outside $C$, since all its pairs must be edges. This proves $\cK\subseteq\cK_C$, and equality of the $t$-face counts gives equality of the $t$-layers.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:uniform}]
+Let $\cK$ be the complex of the upward closure of $\cF$. Its $t$-faces for $t=n-k$ are precisely the complements of the members of $\cF$. Theorem~\ref{thm:main} gives the bound, and no $k<r$ is possible since $t>d+1$. When $k=n$, every nonempty family has a common point. For $r\le k\le n-1$, the $k$-layer of $\BD_r$ is $r$-wise intersecting. For every vertex $x$, choose $r$ points of $B$ avoiding $x$ and extend them to a $k$-set avoiding $x$. Thus this layer is non-trivial.
+
+Suppose there is equality. For $t=1$ all $(n-1)$-sets must occur. For $t\ge2$, the $t$-faces cover $[n]$ by non-triviality. Case (ii) of Proposition~\ref{prop:single} is impossible since $n-(2d+1)=b-d-1>0$ and the isolated vertices would be uncovered. Case (i) gives the asserted family by taking complements. This also explains why the example in Remark~\ref{rem:r2} causes no exception here.
+\end{proof}
+
+\section{Concluding remarks}\label{sec:remarks}
+
+\subsection{Below the threshold}
+Below the threshold $\BD_r$ fails near $p=1$. For $r\ge3$ it is the unique optimum up to isomorphism at $p=1/2$ by~\cite{BD71}. For $r=2$ below the threshold we have $n\ge5$. All sets of size at least $n-2$ then form a non-trivial intersecting family. An optimum for every $p$ would have to contain this entire family by comparing its three highest layers as $p$ tends to $1$. It could contain no pair and would lose to $\BD_2$ near $p=0$.
+
+\begin{problem}
+For $r<\lceil3s/2\rceil-1$, determine $\max\mu_p(\cF)$ over non-trivial $r$-wise intersecting families $\cF\subseteq2^{[r+s]}$, as a function of $p$.
+\end{problem}
+
+For $s\le4$ the only parameter pairs $(r,s)$ outside Theorem~\ref{thm:main}(i) are $(2,3),(3,3),(2,4),(3,4)$ and $(4,4)$, which also arise in ongoing work on weighted threshold families~\cite{CompB}.
+
+\subsection{The structure on \texorpdfstring{$2d+1$}{2d+1} points}
+How large can $f_t(\cK)$ be on $2d+1$ points when $\sv(\cK)\le d$? For $d=4$ and $t=3$, Proposition~\ref{prop:count} gives $50$ whereas the exact answer is $35$. Indeed, the union of any three triples has size at most seven. Assigning each point of the union to one of the triples containing it would otherwise give a packing saving at least $8-3=5$. Thus the triples satisfy the $U(3,7)$ condition of Lu and Zhang~\cite{LZ24}, who give the bound
+\[
+ \max\left\{\binom82,\ 5\binom42+\binom43,\ \binom73\right\}=35.
+\]
+Take all subsets of size at most three of a fixed seven-set and add the other two singletons. Every non-singleton part saves at most two thirds of its size. The total saving is at most $\lfloor14/3\rfloor=4$, proving sharpness.
+
+There is a related structural observation that does not require shifting. Suppose $\sv(\cK-v)=\sv(\cK)$ for every $v$. Let $H$ consist of the minimal non-faces of $\cK$. Then $\chi(H-v)=\chi(H)-1$ by Lemma~\ref{lem:cover}. Every pair crossing components of $G(\cK)$ is an edge of $H$, and minimality excludes larger crossing edges. Thus the chromatic numbers of the induced components add, and each component $H_i$ is vertex-critical. Write $n_i=|V(H_i)|$ and $k_i=\chi(H_i)$.
+
+Choose an edge-minimal spanning subhypergraph $H_i'$ of $H_i$ with chromatic number $k_i$. Vertex-criticality of $H_i$ implies that every vertex deletion in $H_i'$ lowers the chromatic number. Together with edge-minimality this makes $H_i'$ critical in the sense of Stiebitz, Storch and Toft~\cite{SST16}. Its relative complement, the graph of pairs that are not edges, contains the corresponding connected component of $G(\cK)$. Hence $n_i\ge2k_i-1$ by~\cite[Theorem~5.3]{SST16} (immediate for $k_i=1$). Equivalently $n_i\le2e_i+1$ where $e_i=n_i-k_i$ is the saving on this component. The proof of Theorem~\ref{thm:main} uses only Lemma~\ref{lem:support} for the support reduction.
+
+\subsection{Voting and availability}
+In a simple game the winning coalitions form an upward closed family $\cF$. Its Nakamura number~\cite{Na79} is the minimum number of winning coalitions with empty intersection, with value infinity if none exist. Our hypotheses require Nakamura number at least $r+1$ and no veto player. A voter is a dummy if adding that voter never turns a losing coalition into a winning one. The rule $\BD_r$ has $s-1$ dummies. The cost of excluding them is exact.
+
+\begin{corollary}\label{cor:dummy}
+Suppose $n=r+s\le\lfloor(5r+2)/3\rfloor$, $r\ge2$, $s\ge1$. Among games as above with no dummy, the largest passing probability under independent approval with probability $p$ is
+\[
+ \begin{cases}
+ p^r(r+1-rp)-p^r(1-p)^s,&r\ge3,\ s\ge2,\\
+ p^r(r+1-rp),&s=1\ \text{or}\ (r,s)=(2,2).
+ \end{cases}
+\]
+For an exchangeable law the corresponding loss is the probability of a single specified $r$-set in the first case and zero in the second.
+\end{corollary}
+
+\begin{proof}
+Assume $r\ge3$ and $s\ge2$. If $|\cF^{(r)}|=b=r+1$, then $f_{d+1}(\cK)=b>d+2$. Lemma~\ref{lem:top} forces every $C\cup\{z\}$ with $z\notin C$ for some $d$-set $C$. A pair outside $C$ would be disjoint from one of these faces, contradicting $\sv(\cK)\le d$. Hence $\cK=\cK_C$ and the rule has dummies. At least one $r$-set must therefore be lost, and no other layer can exceed its bound.
+
+Fix $i\in B$ and remove just the coalition $A=B\setminus\{i\}$ from $\BD_r$. The rule remains upward closed since $A$ was minimally winning. Every voter $x\notin B$ is pivotal at $A$ because $A\cup\{x\}$ still wins. This coalition also omits $i$. Each other committee member is omitted by a remaining winning $r$-set, and every committee member belongs to some remaining minimally winning $r$-set. Thus there is neither a veto player nor a dummy. The construction loses precisely the mass of $A$. When $s=1$, $\BD_r$ has no dummy. For $(r,s)=(2,2)$ the rule in Remark~\ref{rem:r2} has no dummy and the same layer sizes as $\BD_2$.
+\end{proof}
+
+In the same range of $n$, consider quorums on $n$ servers such that any $r$ quorums share a server and no server lies in all quorums. If each server is independently available with probability $p$, availability is the probability that the online set contains a quorum~\cite{PW95}. Applying Theorem~\ref{thm:main} to the upward closure gives the sharp maximum $p^r(r+1-rp)$. For ordinary pairwise intersection this range covers only $n\le4$.
+
+\appendix
+\section{Computational checks}\label{app:checks}
+All proofs above are independent of computation. For $2\le d\le9$ we enumerated the $349{,}416$ subsets of $[2d+1]$ of sizes $2$ through $d$, summed over $d$. Of these, $1{,}972$ have maximum at most $d+1$ and contribute directly. For the remaining sets we checked that the residue rows all fit in the principal shifted ideal exactly when the walk misses its target. The survivor counts agree with Proposition~\ref{prop:count}. A separate dynamic programme checked Corollary~\ref{cor:ballot}. Direct integer summation in Proposition~\ref{prop:count} verified the bounds and recurrence of Section~\ref{sec:excess} throughout their respective domains up to $d=600$. We also tested $292$ random complexes and enumerated all $224{,}559$ shifted complexes with saving at most four on nine points; this enumeration gives the last row of Table~\ref{tab:d4}.
+
+\section*{Data availability}
+The programs described in \ref{app:checks} and their output are deposited at \url{https://github.com/luke7628/layerwise-brace-daykin}. %
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+During the preparation of this work the author used Claude (Anthropic) to assist with checking the proofs, writing the computer programs described in \ref{app:checks}, preparing the figures, and drafting and editing the text. After using this tool, the author reviewed and edited the content as needed and takes full responsibility for the content of the published article. %
+
+
+\begin{thebibliography}{99}
+\bibitem{BD71} A.~Brace, D.E.~Daykin, A finite set covering theorem, Bull. Aust. Math. Soc. 5 (1971) 197--202. \url{https://doi.org/10.1017/S0004972700047067}.
+\bibitem{DZ90} N.~Dershowitz, S.~Zaks, The cycle lemma and some applications, Eur. J. Comb. 11 (1990) 35--40. \url{https://doi.org/10.1016/S0195-6698(13)80053-4}.
+\bibitem{DM47} A.~Dvoretzky, Th.~Motzkin, A problem of arrangements, Duke Math. J. 14 (1947) 305--313. \url{https://doi.org/10.1215/S0012-7094-47-01423-3}.
+\bibitem{EE18} J.~Engbers, A.~Erey, Extremal colorings and independent sets, Graphs Comb. 34 (2018) 1347--1361. \url{https://doi.org/10.1007/s00373-018-1951-3}.
+\bibitem{EG59} P.~Erd\H{o}s, T.~Gallai, On maximal paths and circuits of graphs, Acta Math. Acad. Sci. Hung. 10 (1959) 337--356. \url{https://doi.org/10.1007/BF02024498}.
+\bibitem{Fr78} P.~Frankl, The Erd\H{o}s--Ko--Rado theorem is true for $n=ckt$, in: Combinatorics (Proc. Fifth Hungarian Colloq., Keszthely, 1976), Colloq. Math. Soc. J\'anos Bolyai 18, North-Holland, Amsterdam, 1978, pp. 365--375.
+\bibitem{Fr87} P.~Frankl, The shifting technique in extremal set theory, in: C.~Whitehead (Ed.), Surveys in Combinatorics 1987, London Math. Soc. Lecture Note Ser. 123, Cambridge Univ. Press, Cambridge, 1987, pp. 81--110.
+\bibitem{FT05} P.~Frankl, N.~Tokushige, Random walks and multiply intersecting families, J. Comb. Theory Ser. A 109 (2005) 121--134. \url{https://doi.org/10.1016/j.jcta.2004.08.001}.
+\bibitem{FT06} P.~Frankl, N.~Tokushige, Weighted non-trivial multiply intersecting families, Combinatorica 26 (2006) 37--46. \url{https://doi.org/10.1007/s00493-006-0003-4}.
+\bibitem{FT16} P.~Frankl, N.~Tokushige, Invitation to intersection problems for finite sets, J. Comb. Theory Ser. A 144 (2016) 157--211. \url{https://doi.org/10.1016/j.jcta.2016.06.017}.
+\bibitem{FW23} P.~Frankl, J.~Wang, Non-trivial $r$-wise intersecting families, Acta Math. Hung. 169 (2023) 510--523. \url{https://doi.org/10.1007/s10474-023-01313-x}.
+\bibitem{FW25} P.~Frankl, J.~Wang, On $r$-wise $t$-intersecting uniform families, Combinatorica 45 (2025) 44. \url{https://doi.org/10.1007/s00493-025-00166-y}.
+\bibitem{GKP} R.L.~Graham, D.E.~Knuth, O.~Patashnik, Concrete Mathematics, second ed., Addison-Wesley, Reading, MA, 1994.
+\bibitem{CompB} S.~Han, Universal transversal laws for hypergraphs of bounded rank, unpublished results. %
+\bibitem{HM67} A.J.W.~Hilton, E.C.~Milner, Some intersection theorems for systems of finite sets, Q. J. Math. 18 (1967) 369--384. \url{https://doi.org/10.1093/qmath/18.1.369}.
+\bibitem{LZ24} H.~Lu, X.~Zhang, A proof of Frankl--Kupavskii's conjecture on edge-union condition, J. Graph Theory 106 (2024) 198--208. \url{https://doi.org/10.1002/jgt.23073}. %
+\bibitem{Na79} K.~Nakamura, The vetoers in a simple game with ordinal preferences, Int. J. Game Theory 8 (1979) 55--61. \url{https://doi.org/10.1007/BF01763051}.
+\bibitem{PW95} D.~Peleg, A.~Wool, The availability of quorum systems, Inf. Comput. 123 (1995) 210--223. \url{https://doi.org/10.1006/inco.1995.1169}.
+\bibitem{Ra60} G.N.~Raney, Functional composition patterns and power series reversion, Trans. Am. Math. Soc. 94 (1960) 441--451. \url{https://doi.org/10.1090/S0002-9947-1960-0114765-9}.
+\bibitem{SST16} M.~Stiebitz, P.~Storch, B.~Toft, Decomposable and indecomposable critical hypergraphs, J. Comb. 7 (2016) 423--451. \url{https://doi.org/10.4310/JOC.2016.v7.n2.a11}.
+\bibitem{To08} N.~Tokushige, Brace--Daykin type inequalities for intersecting families, Eur. J. Comb. 29 (2008) 273--285. \url{https://doi.org/10.1016/j.ejc.2006.09.001}.
+\bibitem{To23} N.~Tokushige, Non-trivial 3-wise intersecting uniform families, Discrete Math. 346 (2023) 113368. \url{https://doi.org/10.1016/j.disc.2023.113368}.
+\bibitem{To24} N.~Tokushige, The maximum measure of non-trivial 3-wise intersecting families, Math. Program. 204 (2024) 643--676. \url{https://doi.org/10.1007/s10107-023-01969-x}.
+\end{thebibliography}
+
+
+\end{document}

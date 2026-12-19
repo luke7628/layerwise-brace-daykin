@@ -2,7 +2,7 @@
 
 **Sen Han** · sen.han@student.unsw.edu.au · ORCID [0009-0003-8602-7457](https://orcid.org/0009-0003-8602-7457)
 
-[Project page](https://luke7628.github.io/layerwise-brace-daykin/) · [Paper (PDF)](paper/layerwise-brace-daykin.pdf) · arXiv: *to be added* · Zenodo DOI: *to be added*
+[Project page](https://luke7628.github.io/layerwise-brace-daykin/) · [Paper (PDF)](paper/layerwise-brace-daykin.pdf) ([LaTeX source](paper/source/layerwise-brace-daykin.tex)) · arXiv: *to be added* · Zenodo DOI: *to be added*
 
 This repository contains the code, the outputs and the figures for the paper. "Brace–Daykin" refers to the covering theorem of A. Brace and D. E. Daykin, *Bull. Aust. Math. Soc.* 5 (1971) 197–202, on multiply intersecting families. It is unrelated to braces in the sense of Rump (Yang–Baxter equation) and to the Ahlswede–Daykin four-functions inequality. The proofs in the paper do not depend on any computation. The programs here check the ingredients of the proof independently, using exact integer arithmetic.
 
@@ -31,7 +31,7 @@ code/       exact checkers (Python 3; standard library, plus networkx for one sc
 results/    outputs of the runs reported in the paper (Python 3.11.9)
 figures/    TikZ sources and vector PDFs of Figures 1–5
 docs/       project page (GitHub Pages)
-paper/      the manuscript (PDF, preprint of 20 December 2026)
+paper/      the manuscript: PDF and LaTeX source (preprint of 20 December 2026)
 ```
 
 ## Notation
