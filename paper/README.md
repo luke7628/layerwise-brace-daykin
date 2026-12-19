@@ -1,5 +1,7 @@
 # Paper
 
-The manuscript (PDF) will be posted here when the preprint is released.
+[`layerwise-brace-daykin.pdf`](layerwise-brace-daykin.pdf): *A sharp layerwise Brace–Daykin theorem for multiply intersecting families*, Sen Han. Preprint, 20 December 2026, 27 pages.
 
-*A sharp layerwise Brace–Daykin theorem for multiply intersecting families*, Sen Han.
+This is the full manuscript: all definitions, statements and proofs, and Appendix A on the computational checks. The section "Where each number in the paper comes from" in the [main README](../README.md) maps each computed number in the paper to a file in `results/`.
+
+SHA-256: `da0d60d552487fe8c2455703d86b7414a8ea05b320c58ce837b454aaa4ae8830`
