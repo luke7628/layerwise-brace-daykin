@@ -15,7 +15,7 @@
   \node[box] (Cnt) at (5.4,-7.0) {$2\le t\le d$: forced packing,\\ first passage, counting};
   \node[box] (Exc) at (5.4,-8.6) {excess bound: $D_1=0$, $D_2$,\\ recursion across layers, jumps};
   \node[box,very thick,draw=cblue] (End) at (0,-10.1) {$f_t(\mathcal K)\le B_t(d)=\binom dt+b\binom d{t-1}$ for every $t$};
-  \draw[ar] (F) -- node[lab,right] {dictionary: complements} (K);
+  \draw[ar] (F) -- node[lab,right] {upward closure, then complements (dictionary)} (K);
   \draw[ar] (K) -- node[lab,right] {shifting} (S);
   \draw[ar] (S) -| (Del); \draw[ar] (S) -| (Sup);
   \draw[ar] (Del) -- node[lab,right] {deletion} (Ind);

@@ -48,7 +48,7 @@ Standard library only. Runtime is about 20 s.
 |---|---|---|
 | A | For every candidate set F ⊆ [2d+1] with 2 ≤ \|F\| ≤ d, d ≤ 9 (349,416 sets): the residue-class rows partition [m] and save d+1. "All rows lie in the principal shifted ideal of F" holds exactly when the walk criterion fails. The survivor counts equal the formula, using walk counts from a direct dynamic program, and do not exceed B_t. | Lemma 5.1 (forced packing), Lemma 5.3 (first passage), Proposition 5.4 |
 | B | For d ≤ 4, the exact saving of every principal shifted ideal. | sharpness of Lemma 5.1; top layer, Lemma 4.2 |
-| C | First-passage counts equal C((j+1)ℓ, j)/(j+1) for j, ℓ ≤ 14. | Corollary 3.7 (cycle lemma) |
+| C | First-passage counts equal C((j+1)ℓ, j)/(j+1) for 0 ≤ j ≤ 14 and 1 ≤ ℓ ≤ 14 with word length (j+1)ℓ ≤ 60 (127 of the 210 pairs; longer words are skipped). | Corollary 3.7 (cycle lemma) |
 | D | For all 1 ≤ k < d ≤ 600: the final layer inequality; the closed forms of D_2 and their partial sums; D_k(k) = k − 1; D_k(d) ≤ 0 for k ≥ 3; the jump inequality and the ratio bound 4(2k+1)/((k+1)(k+2)) ≤ 7/5 (checked for k, m ≤ 80); necessity at b − 1. Also: the direct sum E_k(d) equals the recursion for d ≤ 150. | Lemmas 6.1–6.3, eq. (4)–(5), Proposition 7.1 |
 | E | 292 random complexes with n = b + d (d = 2, 3, 4). Shifting keeps the face numbers and does not increase e. The deletion/support dichotomy holds, and f_t ≤ B_t. | Lemmas 3.4, 4.1, Theorem 3.3 |
 
@@ -132,7 +132,7 @@ The results in `results/` were produced with Python 3.11.9 and networkx 3.6.1. A
 
 1. the parameter range;
 2. the structure of the proof;
-3. the two Erdős–Gallai extremal graphs;
+3. the two candidate graphs in the Erdős–Gallai theorem;
 4. the residue-class packing;
 5. the first-passage walks.
 
@@ -143,7 +143,7 @@ The results in `results/` were produced with Python 3.11.9 and networkx 3.6.1. A
   author = {Sen Han},
   title  = {A sharp layerwise {B}race--{D}aykin theorem for multiply intersecting families},
   year   = {2026},
-  note   = {Preprint, version 2},
+  note   = {Preprint, version 3},
   url    = {https://github.com/luke7628/layerwise-brace-daykin}
 }
 ```

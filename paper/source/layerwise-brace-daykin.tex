@@ -1,5 +1,5 @@
 % A sharp layerwise Brace--Daykin theorem for multiply intersecting families.
-% Sen Han. Preprint (version 2), 20 December 2026. LaTeX source of paper/layerwise-brace-daykin.pdf.
+% Sen Han. Preprint (version 3), 20 December 2026. LaTeX source of paper/layerwise-brace-daykin.pdf.
 % Compile from this folder with pdflatex, three times. The figures are read from ../../figures/.
 \documentclass[preprint,12pt]{elsarticle}
 \usepackage{lmodern}
@@ -13,7 +13,7 @@
 \journal{Journal of Combinatorial Theory, Series A}
 \makeatletter
 \def\ps@pprintTitle{\let\@oddhead\@empty\let\@evenhead\@empty
-  \def\@oddfoot{\footnotesize\itshape Preprint (version 2), 20 December 2026\hfill}\let\@evenfoot\@oddfoot}
+  \def\@oddfoot{\footnotesize\itshape Preprint (version 3), 20 December 2026\hfill}\let\@evenfoot\@oddfoot}
 \makeatother
 
 \newtheorem{theorem}{Theorem}[section]
@@ -45,7 +45,7 @@
   city={Sydney}, state={NSW}, country={Australia}} %
 
 \begin{abstract}
-Let $n=r+s$ with $r\ge2$ and $s\ge1$. A family of subsets of $[n]$ is $r$-wise intersecting if any $r$ members have a common element, and non-trivial if no element belongs to every member. We ask when a single such family maximises the $p$-biased measure simultaneously for every $p\in[0,1]$. Fix an $(r+1)$-set $B$. We prove that the Brace--Daykin family $\BD_r=\{F\subseteq[n]:|F\cap B|\ge r\}$ does so if and only if $n\le\lfloor(5r+2)/3\rfloor$, and that for larger $n$ no family does. In this range $\BD_r$ maximises the size of every layer and hence the probability under every exchangeable distribution. The maximiser is unique up to isomorphism for $r\ge3$ and $0<p<1$. We also characterise equality for non-trivial uniform families, which confirms a conjecture of O'Neill and Verstra\"ete in this range. The threshold comes from the Erd\H{o}s--Gallai matching bound on complements of size two. A reduction to $2s-1$ points, a first-passage count and an induction across layers show that no other layer requires a stronger restriction. This gives the sharp range of the Engbers--Erey bound on independent sets for hypergraphs with a lower bound on their chromatic number.
+Let $n=r+s$ with $r\ge2$ and $s\ge1$. A family of subsets of $[n]$ is $r$-wise intersecting if any $r$ members have a common element, and non-trivial if no element belongs to every member. We ask when a single such family maximises the $p$-biased measure simultaneously for every $p\in[0,1]$. Fix an $(r+1)$-set $B$. We prove that the Brace--Daykin family $\BD_r=\{F\subseteq[n]:|F\cap B|\ge r\}$ does so if and only if $n\le\lfloor(5r+2)/3\rfloor$, and that for larger $n$ no family does. In this range $\BD_r$ maximises the size of every layer and hence the probability under every exchangeable distribution. The maximiser is unique up to isomorphism for $r\ge3$ and $0<p<1$. We also determine the maximum non-trivial uniform families in this range. A conjecture of O'Neill and Verstra\"ete fails in general; our result confirms it wherever its hypotheses hold in this range. The threshold comes from the Erd\H{o}s--Gallai matching bound on complements of size two. A reduction to $2s-1$ points, a first-passage count and an induction across layers show that no other layer requires a stronger restriction. This gives the sharp range of the Engbers--Erey bound on independent sets for hypergraphs with a lower bound on their chromatic number.
 \end{abstract}
 
 \begin{keyword}
@@ -57,7 +57,7 @@ intersecting families \sep Brace--Daykin theorem \sep biased measure \sep shifti
 \section{Introduction}
 
 \subsection{Background}\label{ss:background}
-For integers $r\ge2$ and $n\ge r+1$, a family $\cF\subseteq 2^{[n]}$ is \emph{$r$-wise intersecting} if $F_1\cap\dots\cap F_r\neq\emptyset$ for all $F_1,\dots,F_r\in\cF$ (repetitions allowed). It is \emph{non-trivial} if $\bigcap_{F\in\cF}F=\emptyset$. Fix an $(r+1)$-set $B\subseteq[n]$. The \emph{Brace--Daykin family}
+For integers $r\ge2$ and $n\ge r+1$, a family $\cF\subseteq 2^{[n]}$ is \emph{$r$-wise intersecting} if $F_1\cap\dots\cap F_r\neq\emptyset$ for all $F_1,\dots,F_r\in\cF$ (repetitions allowed). For a family with at least $r$ members it is equivalent to require this only for distinct $F_1,\dots,F_r$, which is the convention of some authors. It is \emph{non-trivial} if $\bigcap_{F\in\cF}F=\emptyset$. Fix an $(r+1)$-set $B\subseteq[n]$. The \emph{Brace--Daykin family}
 \[
 \BD_r=\BD_r(n,B)=\{F\subseteq[n]:\ |B\setminus F|\le1\}
 \]
@@ -118,7 +118,15 @@ Let $r\ge\lceil3s/2\rceil-1$, $n=r+s$ and $r\le k\le n-1$. Every non-trivial $r$
 with equality if and only if $\cF=\BD_r(n,B)^{(k)}$ for some $(r+1)$-set $B$. For $k<r$ or $k=n$ there is no non-trivial $r$-wise intersecting $k$-uniform family on $[n]$.
 \end{corollary}
 
-Frankl and Wang~\cite[\S7]{FW25} ask for the maximum size $m^*(n,k,r,1)$ of a non-trivial $r$-wise intersecting $k$-uniform family. For $r=2$ and $n>2k$, see Hilton and Milner~\cite{HM67}. For $r=3$, see~\cite{FW23,To23}. Tokushige~\cite{To08} treats $r\ge8$ and $k/n$ close to $1/2$ for sufficiently large $n$. O'Neill and Verstra\"ete~\cite{OV21} determined $m^*(n,k,r,1)$ for $n\ge n_0(k,r)$. They conjectured~\cite[Conjecture~1]{OV21} that for $k>r$ and $n\ge kr/(r-1)$ every extremal family is isomorphic to $\BD_r^{(k)}$ or to a family of Hilton--Milner type. Balogh and Linz~\cite[Theorem~3]{BL24} proved this for $n>(1+r/2)(k-r+2)$ and found counterexamples for some smaller $n$, for instance $(r,k,n)=(3,7,11)$. Corollary~\ref{cor:uniform} determines the maximum and all extremisers for every feasible $k$ in the range $n\le\lfloor(5r+2)/3\rfloor$. In particular it confirms the conjecture of O'Neill and Verstra\"ete in this range. The range contains parameters of the conjecture for every $r\ge4$, such as $(r,k,n)=(4,5,7)$, and meets the range of~\cite{BL24} only when $r\ge17$, first at $(r,k,n)=(17,18,29)$. Since a non-trivial $r$-wise intersecting family is $(r-1)$-intersecting, the complete intersection theorem of Ahlswede and Khachatrian~\cite{AK97} also gives the case $k=r$ of Corollary~\ref{cor:uniform}, and the case $k=r+1$ when $n\ge3(r+2)/2$, which requires $r\ge14$. Here non-triviality is imposed on the uniform family itself.
+Frankl and Wang~\cite[\S7]{FW25} ask for the maximum size $m^*(n,k,r,1)$ of a non-trivial $r$-wise intersecting $k$-uniform family. For $r=2$ and $n>2k$, see Hilton and Milner~\cite{HM67}. For $r=3$, see~\cite{FW23,To23}. Tokushige~\cite{To08} treats $r\ge8$ and $k/n$ close to $1/2$ for sufficiently large $n$. O'Neill and Verstra\"ete~\cite{OV21} determined $m^*(n,k,r,1)$ for $n\ge n_0(k,r)$. They conjectured~\cite[Conjecture~1]{OV21} that for $k>r$ and $n\ge kr/(r-1)$ every extremal family is isomorphic to $\BD_r^{(k)}$ or to a family of Hilton--Milner type. Balogh and Linz~\cite[Theorem~1.5]{BL24} proved this for $n>(1+r/2)(k-r+2)$ and found counterexamples for some smaller $n$, for instance $(r,k,n)=(3,7,11)$. Corollary~\ref{cor:uniform} determines the maximum and all extremisers for every feasible $k$ in the range $n\le\lfloor(5r+2)/3\rfloor$. In particular, for parameters in this range that satisfy the hypotheses $k>r$ and $n\ge kr/(r-1)$, the conjecture holds and every extremal family is isomorphic to $\BD_r^{(k)}$. (In~\cite{OV21} the $r$ members are taken to be distinct. This makes no difference here, since the maximum is at least $r+1$.) Such parameters exist for every $r\ge4$, for instance $(r,k,n)=(4,5,7)$. They meet the range of~\cite{BL24} only when $r\ge17$, first at $(r,k,n)=(17,18,29)$.
+
+An infinite family of such parameters is $(r,k,n)=(3u,4u,5u)$ with $u\ge2$, for which $n=\lfloor(5r+2)/3\rfloor$ and both $k-r$ and $n-k$ equal $u$. The maximum is then
+\[
+m^*(5u,4u,3u,1)=\binom{2u-1}{u}+(3u+1)\binom{2u-1}{u-1}=(3u+2)\binom{2u-1}{u}.
+\]
+These parameters lie outside the range of~\cite{BL24}. Moreover, any two $4u$-subsets of $[5u]$ share at least $3u$ points, so the property of being $(r-1)$-intersecting is no restriction here and the complete intersection theorem gives no information.
+
+ Since a non-trivial $r$-wise intersecting family is $(r-1)$-intersecting, the complete intersection theorem of Ahlswede and Khachatrian~\cite{AK97} also gives the case $k=r$ of Corollary~\ref{cor:uniform}, and the case $k=r+1$ when $n\ge3(r+2)/2$, which requires $r\ge14$. Here non-triviality is imposed on the uniform family itself.
 
 For a hypergraph $H$, write $i_t(H)$ for the number of independent $t$-sets and $\chi(H)$ for the least number of colours in a colouring with no monochromatic edge. Engbers and Erey~\cite[Theorem~1.6]{EE18} proved that every graph $G$ of order $n$ and chromatic number $k$ satisfies $i_t(G)\le\binom{n-k}{t}+k\binom{n-k}{t-1}$ for all $t$. We determine the range in which the same bound holds for hypergraphs.
 
@@ -141,7 +149,7 @@ by Erd\H{o}s and Gallai~\cite{EG59}, with the trivial complete-graph bound when 
 \end{remark}
 
 \subsection{What is new}
-Theorem~\ref{thm:main} determines, for every fixed ground set, when a single non-trivial $r$-wise intersecting family maximises $\mu_p$ for all $p\in[0,1]$: such a family exists if and only if $n\le\lfloor(5r+2)/3\rfloor$. The results recalled in Section~\ref{ss:background} establish optimality of $\BD_r$ on a fixed ground set for $p$ in intervals contained in $[1/r,1/2+\varepsilon_r]$: at $p=1/2$~\cite{BD71}, for $1/r\le p\le2/(r+2)$~\cite{AK98}, for $1/3\le p\le1/2$ when $r=3$~\cite{To24}, and for $|p-1/2|<\varepsilon_r$ when $r\ge8$~\cite{To08}. To our knowledge, no previous result covers all $p$ at once. The threshold is decided near $p=1$, outside these intervals, by a single obstruction, the Erd\H{o}s--Gallai switch on the pair layer. Moreover, Theorem~\ref{thm:main}(i) holds layer by layer. Corollary~\ref{cor:uniform} determines the quantity $m^*(n,k,r,1)$ of Frankl and Wang~\cite{FW25}, together with all extremal families, for every feasible $k$ whenever $n\le\lfloor(5r+2)/3\rfloor$, and confirms the conjecture of O'Neill and Verstra\"ete~\cite{OV21} there. Theorem~\ref{thm:hyper} gives the sharp range of the Engbers--Erey bound for hypergraphs.
+Theorem~\ref{thm:main} determines, for every fixed ground set, when a single non-trivial $r$-wise intersecting family maximises $\mu_p$ for all $p\in[0,1]$: such a family exists if and only if $n\le\lfloor(5r+2)/3\rfloor$. The results recalled in Section~\ref{ss:background} establish optimality of $\BD_r$ on a fixed ground set for $p$ in intervals contained in $[1/r,1/2+\varepsilon_r]$: at $p=1/2$~\cite{BD71}, for $1/r\le p\le2/(r+2)$~\cite{AK98}, for $1/3\le p\le1/2$ when $r=3$~\cite{To24}, and for $|p-1/2|<\varepsilon_r$ when $r\ge8$~\cite{To08}. To our knowledge, no previous result covers all $p$ at once. The threshold is decided near $p=1$, outside these intervals, by a single obstruction, the Erd\H{o}s--Gallai switch on the pair layer. Moreover, Theorem~\ref{thm:main}(i) holds layer by layer. Corollary~\ref{cor:uniform} determines the quantity $m^*(n,k,r,1)$ of Frankl and Wang~\cite{FW25}, together with all extremal families, for every feasible $k$ whenever $n\le\lfloor(5r+2)/3\rfloor$, and confirms the conjecture of O'Neill and Verstra\"ete~\cite{OV21} for those parameters in this range that satisfy its hypotheses. They include the infinite family $(r,k,n)=(3u,4u,5u)$, $u\ge2$. Theorem~\ref{thm:hyper} gives the sharp range of the Engbers--Erey bound for hypergraphs.
 
 The proof is elementary. Its new ingredient is a comparison across layers. Frankl's walk lemma bounds each layer on $2d+1$ points by a sum of Raney numbers. A hockey-stick recursion then shows that this bound stays below the Brace--Daykin numbers on every layer as soon as it does so on pairs. Together with a reduction to $2d+1$ points by vertex deletion and shifting, this turns a single-layer obstruction into a layerwise theorem.
 
@@ -154,12 +162,12 @@ This section follows the argument in the order in which its ideas present themse
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.86\textwidth]{figures/Figure_2.pdf}
-\caption{Structure of the proof of Theorem~\ref{thm:complex}, the complex form of Theorem~\ref{thm:main}(i). Arrow labels name the steps used: the dictionary (Lemma~\ref{lem:dict}), shifting (Lemma~\ref{lem:shift}), deletion~\eqref{eq:del}, the support lemma (Lemma~\ref{lem:support}), the top layer (Lemma~\ref{lem:top}), counting (Lemmas~\ref{lem:rows} and~\ref{lem:walk}, Proposition~\ref{prop:count}) and the excess bound (Lemma~\ref{lem:excess}). Drawn with TikZ; the drawing code was written with the assistance of Claude Opus~5.5 (Anthropic) and checked by the author.}
+\caption{Structure of the proof of Theorem~\ref{thm:complex}, the complex form of Theorem~\ref{thm:main}(i). Arrow labels name the steps used: the dictionary (Lemma~\ref{lem:dict}) applied to the upward closure, shifting (Lemma~\ref{lem:shift}), deletion~\eqref{eq:del}, the support lemma (Lemma~\ref{lem:support}), the top layer (Lemma~\ref{lem:top}), counting (Lemmas~\ref{lem:rows} and~\ref{lem:walk}, Proposition~\ref{prop:count}) and the excess bound (Lemma~\ref{lem:excess}). Drawn with TikZ; the drawing code was written with the assistance of Claude Opus~5.5 (Anthropic) and checked by the author.}
 \label{fig:roadmap}
 \end{figure}
 
 \subsection{From every \texorpdfstring{$p$}{p} to every layer}\label{ss:layers}
-We may assume that $\cF$ is closed upwards, since the upward closure is again non-trivial and $r$-wise intersecting. Write $f_t=|\cF^{(n-t)}|$ and $x=q/p$. Then
+We may assume that $\cF$ is closed upwards, since the upward closure is again non-trivial and $r$-wise intersecting. Write $f_t=|\cF^{(n-t)}|$, and for $0<p<1$ put $x=q/p$. Then
 \[
 p^{-n}\mu_p(\cF)=\sum_{t\ge0}f_t\,x^t .
 \]
@@ -168,12 +176,16 @@ As $p\to1$ we have $x\to0$, so families are compared lexicographically through $
 \subsection{Complements, savings and the pair layer}\label{ss:pairs}
 It is convenient to record what a family misses. The complements of the members of $\cF$ form a complex $\cK$, a family closed under taking subsets, which contains every singleton; $f_t$ counts its faces of size $t$. Members $F_1,\dots,F_r$ have empty intersection exactly when their complements cover $[n]$. A cover by faces can be refined to a partition into faces, and a partition into $n-\sigma$ faces \emph{saves} $\sigma$ parts compared with the partition into singletons. Write $\sv(\cK)$ for the largest saving of a set of pairwise disjoint faces, called a packing. Hence $\cF$ is $r$-wise intersecting if and only if $\sv(\cK)\le d=s-1$, that is, no partition of $[n]$ into faces saves more than $d$ parts (Lemmas~\ref{lem:cover} and~\ref{lem:dict}). For $\BD_r$ the faces are the sets with at most one point outside a fixed $d$-set $D$, so there are $B_t(d)=\binom dt+b\binom d{t-1}$ faces of size $t$, where $b=r+1=n-d$.
 
-The faces of size two form a graph, and a matching with $m$ edges saves $m$ parts, so this graph has matching number at most $d$. The Erd\H{o}s--Gallai theorem offers two candidates for the largest such graph: a clique on $2d+1$ vertices, and all pairs meeting a $d$-set (Figure~\ref{fig:eg}). The second is exactly the pair layer of the complex of $\BD_r$. By Remark~\ref{rem:EG} it is at least as large as the first precisely when $b\ge3(d+1)/2$, that is, when $r\ge\lceil3s/2\rceil-1$. This explains part~(ii) of Theorem~\ref{thm:main} and the form of the threshold. Part~(i) says more: no layer with $t\ge3$ demands a stronger condition. The rest of this section explains why.
+The faces of size two form a graph, and a matching with $m$ edges saves $m$ parts, so this graph has matching number at most $d$. The Erd\H{o}s--Gallai theorem offers two candidates for the largest such graph: a clique on $\min\{n,2d+1\}$ vertices, and all pairs meeting a $d$-set (Figure~\ref{fig:eg}). The second is exactly the pair layer of the complex of $\BD_r$. By Remark~\ref{rem:EG} it is at least as large as the first precisely when $b\ge3(d+1)/2$, that is, when $r\ge\lceil3s/2\rceil-1$. This explains part~(ii) of Theorem~\ref{thm:main} and the form of the threshold.
+
+Part~(ii) only says that $\BD_r$ is no longer optimal near $p=1$. Part~(iii), that no other family is optimal for every $p$ either, needs a second value of $p$. For $r\ge3$ take $p=1/2$: there $\BD_r$ is the unique optimal family up to isomorphism by the Brace--Daykin theorem, so a family optimal for every $p$ would be a copy of $\BD_r$, against part~(ii). For $r=2$ compare the two ends. Optimality near $p=1$ forces the family to contain all sets of size $n-2$, hence no set of size at most two, whereas optimality near $p=0$ requires members of size two.
+
+Part~(i) says more than the pair layer: no layer with $t\ge3$ demands a stronger condition. The rest of this section explains why.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.82\textwidth]{figures/Figure_3.pdf}
-\caption{The two extremal graphs of the Erd\H{o}s--Gallai theorem for $n=7$ vertices and matching number at most $d=2$. (a) A clique on $2d+1$ vertices. (b) All pairs meeting a $d$-set $D$; this is the graph of complements of size two of $\BD_r$ with $b=n-d=5$. Graph~(b) has at least as many edges as graph~(a) exactly when $b\ge3(d+1)/2$. Drawn with TikZ; the drawing code was written with the assistance of Claude Opus~5.5 (Anthropic) and checked by the author.}
+\caption{The two candidate graphs in the Erd\H{o}s--Gallai theorem for $n=7$ vertices and matching number at most $d=2$. They have $10$ and $11$ edges, so here only~(b) is extremal. (a) A clique on $2d+1$ vertices. (b) All pairs meeting a $d$-set $D$; this is the graph of complements of size two of $\BD_r$ with $b=n-d=5$. Graph~(b) has at least as many edges as graph~(a) exactly when $b\ge3(d+1)/2$. Drawn with TikZ; the drawing code was written with the assistance of Claude Opus~5.5 (Anthropic) and checked by the author.}
 \label{fig:eg}
 \end{figure}
 
@@ -189,10 +201,10 @@ f_t(\cK)\le f_t(\cK-v)+f_{t-1}(\cK-v).
 If some vertex $v$ satisfies $\sv(\cK-v)\le d-1$, induction on $d$ with $b$ fixed bounds both terms, and Pascal's rule adds the two bounds to $B_t(d)$. Lowering $d$ at fixed $b$ only weakens the condition $b\ge\lceil3(d+1)/2\rceil$, so the induction is consistent. Shifting (Lemma~\ref{lem:shift}) preserves all face numbers and does not increase the saving, so we may assume that $\cK$ is shifted. Then vertex $1$ lies in the most faces and is the natural vertex to delete.
 
 \subsection{When deletion fails, the complex lives on \texorpdfstring{$2d+1$}{2d+1} points}\label{ss:support}
-Suppose that deleting vertex $1$ does not lower the saving. Then some packing of $\cK-1$ saves $d$ parts. A part of size $a\ge2$ saves $a-1\ge a/2$, so this packing covers at most $2d$ points. If $\{1,2d+2\}$ were a face, shiftedness would make every pair $\{1,x\}$ with $x\le2d+2$ a face, and one of these $x$ is uncovered; adding $\{1,x\}$ would save $d+1$. Hence every face of size at least two lies in $[2d+1]$ (Lemma~\ref{lem:support}), the vertex set of the clique in Figure~\ref{fig:eg}(a). The second case of the induction is therefore the clique-like regime on $2d+1$ points. There the trivial bound $\binom{2d+1}t$ is too weak for $t\ge3$; for instance $\binom93=84>52=B_3(4)$ when $b=8$. We need to know which sets can be faces.
+Since $\sv(\cK-1)\le\sv(\cK)\le d$, the remaining case is $\sv(\cK-1)=d$. Then some packing of $\cK-1$ saves $d$ parts. A part of size $a\ge2$ saves $a-1\ge a/2$, so this packing covers at most $2d$ points. If $\{1,2d+2\}$ were a face, shiftedness would make every pair $\{1,x\}$ with $x\le2d+2$ a face, and one of these $x$ is uncovered; adding $\{1,x\}$ would save $d+1$. Hence every face of size at least two lies in $[2d+1]$ (Lemma~\ref{lem:support}), the vertex set of the clique in Figure~\ref{fig:eg}(a). The second case of the induction is therefore the clique-like regime on $2d+1$ points. There the trivial bound $\binom{2d+1}t$ is too weak for $t\ge3$; for instance $\binom93=84>52=B_3(4)$ when $b=8$. We need to know which sets can be faces.
 
 \subsection{Which faces survive: residue classes}\label{ss:rows}
-Write a face of size $k+1$ as $\{a_1<\dots<a_k<m\}$. Faces with $m\le d+1$ are harmless, since there are only $\binom{d+1}{k+1}$ of them. Let $m=d+1+\ell$ with $\ell\ge1$. In a shifted complex every set dominated by a face is a face; here $X$ is dominated by $Y$ if the $q$-th largest element of $X$ is at most that of $Y$ for every $q$ (Lemma~\ref{lem:dom}). We try to build from such sets a packing that saves $d+1=m-\ell$ parts. Inside $[m]$ this means partitioning $[m]$ into only $\ell$ faces. To keep every part low in the domination order, the parts should be spread out as evenly as possible. The residue classes modulo $\ell$ do this: each is an arithmetic progression with difference $\ell$, and the class $R_0=\{m,m-\ell,m-2\ell,\dots\}$ of $m$ dominates all the others. So the face is excluded as soon as it dominates $R_0$; Figure~\ref{fig:rows} shows the case $d=4$, $m=8$. Comparing $(j+2)$-th largest elements turns this into the test of Lemma~\ref{lem:rows}: every face satisfies $a_{k-j}\le d-j\ell$ for some $j$. Remark~\ref{rem:walk} shows that the same test follows from Frankl's walk lemma, which confirms that the residue classes are the right choice.
+Write a face of size $k+1$ as $\{a_1<\dots<a_k<m\}$. Faces with $m\le d+1$ are harmless, since there are only $\binom{d+1}{k+1}$ of them. Let $m=d+1+\ell$ with $\ell\ge1$. In a shifted complex every set dominated by a face is a face; here $X$ is dominated by $Y$ if the $q$-th largest element of $X$ is at most that of $Y$ for every $q$ (Lemma~\ref{lem:dom}). We try to build from such sets a packing that saves $d+1=m-\ell$ parts. Inside $[m]$ this means partitioning $[m]$ into only $\ell$ faces. To keep every part low in the domination order, the parts should be spread out as evenly as possible. The residue classes modulo $\ell$ do this: each is an arithmetic progression with difference $\ell$, and the class $R_0=\{m,m-\ell,m-2\ell,\dots\}$ of $m$ dominates all the others. So the face is excluded as soon as it dominates $R_0$; Figure~\ref{fig:rows} shows the case $d=4$, $m=8$. Comparing $(j+2)$-th largest elements turns this into the test of Lemma~\ref{lem:rows}: every face satisfies $a_{k-j}\le d-j\ell$ for some $0\le j\le k$, where $a_0=0$. Remark~\ref{rem:walk} shows that the same test follows from Frankl's walk lemma, which confirms that the residue classes are the right choice.
 
 \begin{figure}[t]
 \centering
@@ -204,9 +216,11 @@ Write a face of size $k+1$ as $\{a_1<\dots<a_k<m\}$. Faces with $m\le d+1$ are h
 \subsection{Counting the survivors is a ballot problem}\label{ss:ballot}
 Read $m-1,m-2,\dots,1$ in turn. Step up by $1$ at each number outside the face and down by $\ell-1$ at each $a_i$. After $(j+1)\ell$ steps the walk is at height at least $\ell$ precisely when at most $j$ of the $(j+1)\ell$ numbers read so far belong to the face, which is the test above. So a face survives if and only if its walk reaches height $\ell$ (Figure~\ref{fig:walks}). Group the walks by the time $(j+1)\ell$ at which they first reach height $\ell$. The cycle lemma counts the possible beginnings: there are $c_j(\ell)=\frac1{j+1}\binom{(j+1)\ell}{j}$ of them (Corollary~\ref{cor:ballot}); for $\ell=2$ these are the Catalan numbers. The remaining steps are arbitrary. Summing over $m$ gives Proposition~\ref{prop:count},
 \[
-f_{k+1}(\cK)\le\binom d{k+1}+(d+1)\binom dk+E_k(d).
+f_{k+1}(\cK)\le\binom d{k+1}+(d+1)\binom dk+E_k(d),
+\qquad
+E_k(d)=\sum_{j=1}^{k}\ \sum_{\ell=1}^{\lfloor d/j\rfloor}c_j(\ell)\binom{d-j\ell}{k-j}.
 \]
-Since $B_{k+1}(d)=\binom d{k+1}+b\binom dk$, it remains to show $E_k(d)\le(b-d-1)\binom dk$. At the threshold $b-d-1=\lceil(d+1)/2\rceil$, and this is Lemma~\ref{lem:excess}.
+Here the term $(d+1)\binom dk$ includes the walks with $j=0$, and $E_k(d)$ counts those with $j\ge1$. Since $B_{k+1}(d)=\binom d{k+1}+b\binom dk$, it remains to show $E_k(d)\le(b-d-1)\binom dk$. At the threshold $b-d-1=\lceil(d+1)/2\rceil$, and this is Lemma~\ref{lem:excess}.
 
 \begin{figure}[t]
 \centering
@@ -216,13 +230,13 @@ Since $B_{k+1}(d)=\binom d{k+1}+b\binom dk$, it remains to show $E_k(d)\le(b-d-1
 \end{figure}
 
 \subsection{The pair layer is the bottleneck}\label{ss:bottleneck}
-For $k=1$ we have $c_1(\ell)=\ell$ and $E_1(d)=1+2+\dots+d=\frac{d+1}2\binom d1$. So the count reproduces the Erd\H{o}s--Gallai threshold exactly: on pairs the method loses nothing. For $k\ge2$ we compare each layer with the previous one. A walk counted by $E_k(d)$ whose first passage uses fewer than $k$ down-steps consists of a walk counted at layer $k-1$ followed by an arbitrary tail; by the hockey-stick identity these walks contribute $\sum_vE_{k-1}(v)$. The target satisfies the analogous identity $(d+1)\binom dk=\sum_{v=k-1}^{d-1}(v+1)\binom v{k-1}+\binom{d+1}{k+1}$. What is new at layer $k$ are the walks whose first passage uses all $k$ down-steps, counted by $\sum_\ell c_k(\ell)$, against the $\binom{d+1}{k+1}$ new terms of the target (Lemma~\ref{lem:rec}). Raney numbers grow more slowly than the binomial coefficients they are compared with, since $2c_k(m)\le\frac75\binom{km}k$ for $k\ge3$ (Lemma~\ref{lem:jumps}). Hence once the count stays below the target on the pair layer, it stays below on every layer, and the pair layer decides the threshold.
+For $k=1$ we have $c_1(\ell)=\ell$ and $E_1(d)=1+2+\dots+d=\frac{d+1}2\binom d1$. So the count reproduces the Erd\H{o}s--Gallai threshold exactly: on pairs the method loses nothing. For $k\ge2$ we compare each layer with the previous one. A walk counted by $E_k(d)$ whose first passage uses fewer than $k$ down-steps consists of a walk counted at layer $k-1$ followed by an arbitrary tail; by the hockey-stick identity these walks contribute $\sum_vE_{k-1}(v)$. The target satisfies the analogous identity $(d+1)\binom dk=\sum_{v=k-1}^{d-1}(v+1)\binom v{k-1}+\binom{d+1}{k+1}$. What is new at layer $k$ are the walks whose first passage uses all $k$ down-steps, counted by $\sum_\ell c_k(\ell)$, against the $\binom{d+1}{k+1}$ new terms of the target (Lemma~\ref{lem:rec}). Raney numbers grow more slowly than the binomial coefficients they are compared with, since $2c_k(m)\le\frac75\binom{km}k$ for $k\ge3$ and $m\ge2$ (see the proof of Lemma~\ref{lem:jumps}, where $m=1$ is treated separately). For $k=2$, the layer of triples, this ratio bound fails, since $2c_2(2)=\frac53\binom42$, and the explicit formula~\eqref{eq:D2} for $D_2$ takes its place. Hence once the count stays below the target on the pair layer, it stays below on every layer, and the pair layer decides the threshold.
 
 Table~\ref{tab:d4} shows the case $d=4$ at the threshold $b=8$. The bound is far from the truth for $t\ge3$, for instance $50$ against $35$ for triples, but it only has to stay below the target. With $b=7$ the target for pairs drops to $B_2(4)=34<36$, and Theorem~\ref{thm:main}(ii) applies.
 
 \begin{table}[t]
 \centering
-\caption{The case $d=4$, $b=8$ (so $r=7$, $s=5$, $n=12$) at the threshold. The support-case bound is Proposition~\ref{prop:count} for $2\le t\le4$ and Lemma~\ref{lem:top} for $t=5$. The last row is the exact maximum of $f_t$ over complexes on $2d+1=9$ points with saving at most $4$ (\ref{app:checks}).}
+\caption{The case $d=4$, $b=8$ (so $r=7$, $s=5$, $n=12$) at the threshold. The support-case bound is Proposition~\ref{prop:count} for $2\le t\le4$ and Lemma~\ref{lem:top} for $t=5$. The last row lists, separately for each $t$, the exact maximum of $f_t$ over complexes on $2d+1=9$ points with saving at most $4$ (\ref{app:checks}). No single complex attains all four maxima: if all $36$ pairs are faces, then a face of size three and three disjoint pairs on the other six points save $5$.}
 \label{tab:d4}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
@@ -242,7 +256,7 @@ A \emph{complex} on $[n]$ is a family $\cK\subseteq2^{[n]}$ closed under taking 
 \[
 \sv(\cK)=\max\{\sigma(\cP):\ \cP \text{ a packing of } \cK\}.
 \]
-The empty packing gives $\sv(\cK)\ge0$.
+The empty packing gives $\sv(\cK)\ge0$. Write $G(\cK)$ for the graph on $[n]$ whose edges are the two-element faces of $\cK$. Its matching number is at most $\sv(\cK)$.
 
 \begin{lemma}\label{lem:cover}
 The least number of faces of a complex $\cK$ on $[n]$ whose union is $[n]$ equals $n-\sv(\cK)$.
@@ -332,7 +346,7 @@ For a complex $\cK$ and a vertex $v$ let $\cK-v=\{A\in\cK:v\notin A\}$ and $\mat
 \begin{equation}\label{eq:del}
 f_t(\cK)=f_t(\cK-v)+f_{t-1}(\mathrm{lk}\,v)\le f_t(\cK-v)+f_{t-1}(\cK-v).
 \end{equation}
-If deleting a vertex lowers the saving, \eqref{eq:del} and Pascal's rule give the induction step (Section~\ref{ss:pascal}). The next lemma describes what happens otherwise (Section~\ref{ss:support}).
+If $\sv(\cK-v)\le d-1$ for some vertex $v$, then \eqref{eq:del} and Pascal's rule give the induction step (Section~\ref{ss:pascal}). The next lemma describes what happens for shifted complexes when this fails for $v=1$ (Section~\ref{ss:support}).
 
 \begin{lemma}[Support]\label{lem:support}
 Let $\cK$ be a shifted complex on $[n]$ with $\sv(\cK)\le d$ and $\sv(\cK-1)\ge d$. Then every face of size at least two is contained in $[2d+1]$.
@@ -526,7 +540,7 @@ Suppose that $n>k$, so that $d\ge1$, and that equality holds for some $2\le t\le
 Conversely, every complex containing all singletons is the independence complex of the hypergraph of its minimal non-faces. If $3n>5k-3$, then $k<\lceil3(d+1)/2\rceil$ with $d=n-k\ge1$. The complex $\cK_w$ of Proposition~\ref{prop:necessity} has $\sv\le d$, hence $\chi\ge k$, and it has more independent pairs than the bound.
 \end{proof}
 
-To determine equality in the uniform problem we need information from a single layer. Write $G(\cK)$ for the graph whose edges are the two-element faces of $\cK$. Its matching number is at most $\sv(\cK)$.
+To determine equality in the uniform problem we need information from a single layer. Recall that $G(\cK)$ is the graph of two-element faces of $\cK$.
 
 \begin{proposition}[Equality in one layer]\label{prop:single}
 Assume the hypotheses of Theorem~\ref{thm:complex} with $d\ge1$. If $2\le t\le d+1$ and $f_t(\cK)=B_t(d)$, then one of the following holds.
@@ -563,13 +577,29 @@ Suppose there is equality. For $t=1$ all $(n-1)$-sets must occur. For $t\ge2$, t
 \section{Concluding remarks}\label{sec:remarks}
 
 \subsection{Below the threshold}
-Below the threshold no single family is optimal for every $p$, by Theorem~\ref{thm:main}(iii), and the optimum depends on $p$.
+Below the threshold no single family is optimal for every $p$, by Theorem~\ref{thm:main}(iii), and the optimum depends on $p$. Write $M_r(n,p)$ for the maximum of $\mu_p(\cF)$ over non-trivial $r$-wise intersecting families $\cF\subseteq2^{[n]}$.
+
+For $r=2$ this maximum is known for every $n\ge3$. If $0<p\le1/2$, then
+\[
+M_2(n,p)=p-pq^{n-1}+qp^{n-1};
+\]
+see Kalimulina~\cite[Theorem~1.2]{Ka26} and the earlier results cited there. If $1/2\le p<1$, then
+\[
+M_2(n,p)=\sum_{k>n/2}\binom nkp^kq^{n-k}+\frac12\binom n{n/2}(pq)^{n/2},
+\]
+where the last term is present only for even $n$. Indeed, an intersecting family contains at most one set from each complementary pair, and for $p\ge1/2$ the larger set of a pair has at least the measure of the smaller one. Equality holds for the family of all sets with more than $n/2$ elements together with, for even $n$, one set from each complementary pair of $n/2$-sets. This family is intersecting, and it is non-trivial since it contains all sets of size $n-1$.
+
+The smallest case with $r\ge3$ is $(r,s)=(3,3)$, where $n=6$ and $d=2$. Let $\cK$ be a complex on $[6]$ with $\sv(\cK)\le2$. If $\cK$ has no face of size three, then $f_2\le10$ by the Erd\H{o}s--Gallai theorem. Suppose that $T$ is a face of size three. No pair outside $T$ is a face, since it would give saving three together with $T$. The pairs in $\cK$ between $T$ and its complement form a bipartite graph with no three disjoint edges, so there are at most six of them by K\H{o}nig's theorem. Hence $f_2\le3+6=9$, and $f_3\le4$ by Lemma~\ref{lem:top}. The values $(f_2,f_3)=(9,4)$ and $(10,0)$ are attained by $\BD_3$ and by the complex of all singletons and all pairs inside a fixed five-set. With $x=q/p$ this gives
+\[
+p^{-6}M_3(6,p)=1+6x+\max\{9+4x,\,10\}\,x^2 .
+\]
+So $\BD_3$ is optimal exactly for $p\le4/5$, and the second family is optimal exactly for $p\ge4/5$ when $0<p<1$.
 
 \begin{problem}
-For $r<\lceil3s/2\rceil-1$, determine $\max\mu_p(\cF)$ over non-trivial $r$-wise intersecting families $\cF\subseteq2^{[r+s]}$, as a function of $p$.
+For $3\le r<\lceil3s/2\rceil-1$, determine $M_r(r+s,p)$ as a function of $p$.
 \end{problem}
 
-For $s\le4$ the only parameter pairs $(r,s)$ outside Theorem~\ref{thm:main}(i) are $(2,3),(3,3),(2,4),(3,4)$ and $(4,4)$, which also arise in the author's ongoing work on weighted threshold families.
+For $s\le4$ the only remaining pairs $(r,s)$ are $(3,4)$ and $(4,4)$, which also arise in the author's ongoing work on weighted threshold families.
 
 \subsection{The structure on \texorpdfstring{$2d+1$}{2d+1} points}
 How large can $f_t(\cK)$ be on $2d+1$ points when $\sv(\cK)\le d$? For $d=4$ and $t=3$, Proposition~\ref{prop:count} gives $50$ whereas the exact answer is $35$. Indeed, the union of any three triples has size at most seven. Assigning each point of the union to one of the triples containing it would otherwise give a packing saving at least $8-3=5$. Thus the triples have property $U(3,7)$ in the sense of~\cite{FK21}, and the theorem of Lu and Zhang~\cite{LZ24} gives the bound
@@ -634,6 +664,7 @@ During the preparation of this work the author used Claude Opus~5.5 (Anthropic) 
 \bibitem{FW25} P.~Frankl, J.~Wang, On $r$-wise $t$-intersecting uniform families, Combinatorica 45 (2025) 44. \url{https://doi.org/10.1007/s00493-025-00166-y}.
 \bibitem{GKP} R.L.~Graham, D.E.~Knuth, O.~Patashnik, Concrete Mathematics, second ed., Addison-Wesley, Reading, MA, 1994.
 \bibitem{HM67} A.J.W.~Hilton, E.C.~Milner, Some intersection theorems for systems of finite sets, Q. J. Math. 18 (1967) 369--384. \url{https://doi.org/10.1093/qmath/18.1.369}.
+\bibitem{Ka26} E.Yu.~Kalimulina, A gap theorem for non-trivial maximal intersecting families and an exact weighted asymptotic, preprint, arXiv:2607.16040, 2026. \url{https://arxiv.org/abs/2607.16040}.
 \bibitem{LZ24} H.~Lu, X.~Zhang, A proof of Frankl--Kupavskii's conjecture on edge-union condition, J. Graph Theory 106 (2024) 198--208. \url{https://doi.org/10.1002/jgt.23073}. %
 \bibitem{Na79} K.~Nakamura, The vetoers in a simple game with ordinal preferences, Int. J. Game Theory 8 (1979) 55--61. \url{https://doi.org/10.1007/BF01763051}.
 \bibitem{PW95} D.~Peleg, A.~Wool, The availability of quorum systems, Inf. Comput. 123 (1995) 210--223. \url{https://doi.org/10.1006/inco.1995.1169}.
